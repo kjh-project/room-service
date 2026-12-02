@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { RouteBar, Legend } from '@/components/Route';
 import { RentLine } from '@/components/SchoolExplorer';
+import StarterKit from '@/components/StarterKit';
 import { getDongs, getDongPage, MAX_MINUTES } from '@/lib/data';
 
 export function generateStaticParams() {
@@ -160,6 +161,8 @@ export default async function DongPage({ params }) {
         )}
         <p className="muted small">공공데이터로 계산한 평일 출근 시간대 추정치예요. 계산 방법은 <Link href="/method/">여기</Link>에 정리했어요.</p>
       </section>
+
+      <StarterKit />
     </>
   );
 }

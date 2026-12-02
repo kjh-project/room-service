@@ -289,3 +289,13 @@ main { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem 4rem; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 @media (max-width: 560px) { .amen { grid-template-columns: repeat(2, 1fr); } }
+
+/* 자취 시작할 때 필요한 것 (쿠팡 파트너스 링크) */
+.starter { list-style: none; padding: 0; margin: 0 0 .6rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+.starter a { display: flex; flex-direction: column; gap: .2rem; height: 100%; padding: .8rem .9rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; color: inherit; text-decoration: none; }
+.starter a:hover { border-color: var(--brand); }
+.starter a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.starter b { font-weight: 700; }
+.starter span { font-size: .85rem; color: var(--muted); }
+.starter em { margin-top: auto; padding-top: .3rem; font-style: normal; font-size: .85rem; color: var(--brand); text-decoration: underline; }
+@media (max-width: 560px) { .starter { grid-template-columns: repeat(2, 1fr); } }
