@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { RouteBar, Legend } from '@/components/Route';
 import { RentLine } from '@/components/SchoolExplorer';
 import StarterKit from '@/components/StarterKit';
+import RoomLinks from '@/components/RoomLinks';
 import { getDongs, getDongPage, MAX_MINUTES } from '@/lib/data';
 
 export function generateStaticParams() {
@@ -118,6 +119,8 @@ export default async function DongPage({ params }) {
           <p className="rent-none">최근 1년 동안 이 동네의 원룸 월세 거래 기록이 없어요.</p>
         )}
       </section>
+
+      <RoomLinks dong={dong} />
 
       {amenities && (
         <section className="block" aria-labelledby="h-life">
