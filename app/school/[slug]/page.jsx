@@ -54,13 +54,31 @@ export default async function SchoolPage({ params }) {
                   <span><b>{d.min}</b>분</span>
                   <span>월세 중간값 <b>{d.rent.p50}</b>만 원</span>
                 </span>
-                <span className="pick-rule">{p.rule}</span>
+                {p.track && (
+                  <span className="pick-track">
+                    <span className="pick-track-label">{p.track.label}</span>
+                    <span className="amen-track" aria-hidden="true">
+                      <i className="amen-mid" />
+                      <i className="amen-dot" style={{ left: `${Math.round(p.track.pos * 100)}%` }} />
+                    </span>
+                    <span className="pick-track-ends" aria-hidden="true"><span>{p.track.left}</span><span>{p.track.right}</span></span>
+                  </span>
+                )}
+                {p.note && <span className="pick-note">{p.note}</span>}
               </Link>
             );
           })}
         </section>
       )}
-      <p className="picks-note">원룸 거래가 30건 이상인 동네 가운데서 골랐어요.</p>
+      {picks.length > 0 && (
+        <details className="picks-how">
+          <summary>세 동네는 어떻게 골랐나요?</summary>
+          <ul>
+            {picks.map((p) => <li key={p.key}><b>{p.title}</b>: {p.rule}</li>)}
+          </ul>
+          <p>원룸 거래가 30건 이상인 동네 가운데서, 세 장이 서로 겹치지 않게 골랐어요. 카드 안 막대의 점은 같은 조건의 동네들 가운데 이 동네가 어디쯤인지 보여 줘요(같은 값인 동네가 여럿이면 그 가운데쯤).</p>
+        </details>
+      )}
 
       <SchoolExplorer school={school} dongs={dongs} highlight={picks.map((p) => p.id)} />
 

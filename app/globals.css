@@ -391,3 +391,17 @@ main { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem 4rem; }
   .amen-track { grid-area: track; }
   .amen-lv { grid-area: lv; text-align: right; }
 }
+
+/* 학교 페이지 요약 카드: 설명은 짧은 한 줄만, 고르는 규칙은 아래에 접어 둠 */
+.pick-note { font-size: .82rem; color: var(--muted); }
+.picks-how { margin: .6rem 0 1.25rem; font-size: .88rem; color: var(--muted); }
+.picks-how summary { cursor: pointer; font-weight: 600; color: var(--brand-ink); width: fit-content; }
+.picks-how ul { margin: .5rem 0 .4rem; padding-left: 1.1rem; }
+.picks-how li { margin: .2rem 0; }
+.picks-how b { color: var(--ink); font-weight: 600; }
+.picks-how p { margin: 0; }
+/* 요약 카드 안 위치 막대 (생활 편의 막대와 같은 모양) */
+.pick-track { display: flex; flex-direction: column; gap: .3rem; margin-top: .15rem; }
+.pick-track-label { font-size: .78rem; color: var(--muted); }
+.pick-track .amen-dot { background: var(--brand); box-shadow: 0 0 0 1px var(--brand); }
+.pick-track-ends { display: flex; justify-content: space-between; font-size: .7rem; color: var(--muted); }
