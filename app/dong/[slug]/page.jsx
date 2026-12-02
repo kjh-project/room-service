@@ -1,7 +1,6 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { Legend } from '@/components/Route';
-import { RentLine } from '@/components/SchoolExplorer';
 import StarterKit from '@/components/StarterKit';
 import RoomLinks from '@/components/RoomLinks';
 import SchoolCommute, { MySchoolNote } from '@/components/SchoolCommute';
@@ -34,6 +33,23 @@ function histLabel(edges, i) {
 
 const LEVEL = { many: '많은 편', mid: '보통', few: '적은 편' };
 
+// 월세 분포 막대가 "보통" 범위(25%~75%)에 걸치는지. 구간 i = [앞 경계, 뒤 경계) 만 원
+function inRange(edges, i, lo, hi) {
+  const a = i === 0 ? -Infinity : edges[i - 1];
+  const b = i === edges.length ? Infinity : edges[i];
+  return a <= hi && b > lo;
+}
+
+// 방 종류 비교 표의 줄: [항목, 값 만드는 함수]
+const KIND_ROWS = [
+  ['월세 보통', (r) => (r.count >= 5 ? `${r.p25}~${r.p75}만 원` : '거래가 적어 범위 없음')],
+  ['월세 중간값', (r) => `${r.p50}만 원`],
+  ['보증금 중간값', (r) => `${won(r.deposit)}만 원`],
+  ['전용 면적 중간값', (r) => (r.area != null ? `${r.area}㎡` : '-')],
+  ['건물 연식 중간값', (r) => (r.built != null ? `${r.built}년` : '-')],
+  ['거래', (r) => `${r.count.toLocaleString('ko-KR')}건`],
+];
+
 export default async function DongPage({ params }) {
   const { slug } = await params;
   const p = getDongPage(slug);
@@ -60,55 +76,53 @@ export default async function DongPage({ params }) {
         <h2 id="h-rent">원룸 월세</h2>
         {rent ? (
           <>
-            <RentLine r={rent} />
-            <p className="rent-kinds num">
-              <span>보증금 중간값 {won(rent.deposit)}만 원</span>
-              {rent.built && <span>건물 연식 중간값 {rent.built}년</span>}
-              <span>{ym(period.from)}~{ym(period.to)} 거래 {rent.count.toLocaleString('ko-KR')}건 기준</span>
-            </p>
-            {rent.low && <span className="low">거래가 {rent.count}건뿐이라 숫자가 크게 흔들릴 수 있어요</span>}
+            <div className="rent-hero">
+              <p className="rent-big num"><b>{rent.p50}</b>만 원</p>
+              <p className="rent-big-label">원룸 월세 중간값</p>
+              <p className="rent-sub num">
+                {rent.count >= 5 && <span>보통 <b>{rent.p25}~{rent.p75}만 원</b></span>}
+                <span>보증금 중간값 {won(rent.deposit)}만 원</span>
+                {rent.built && <span>건물 연식 중간값 {rent.built}년</span>}
+              </p>
+              <p className="rent-period num">{ym(period.from)}~{ym(period.to)}에 신고된 원룸 월세 계약 {rent.count.toLocaleString('ko-KR')}건 기준</p>
+              {rent.low && <span className="low">거래가 {rent.count}건뿐이라 숫자가 크게 흔들릴 수 있어요</span>}
 
-            {hist && histEdges && (
-              <figure className="hist">
-                <div className="hist-bars" role="img" aria-label={`월세 구간별 거래 수: ${hist.map((n, i) => `${histLabel(histEdges, i)}만 원 ${n}건`).join(', ')}`}>
-                  {hist.map((n, i) => (
-                    <div key={i} className="hist-col">
-                      <div className="hist-plot">
-                        <span className="hist-bar" style={{ height: `${(n / maxH) * 100}%` }}>
-                          <span className="hist-n num">{n || ''}</span>
-                        </span>
+              {hist && histEdges && (
+                <figure className="hist">
+                  <div className="hist-bars" role="img" aria-label={`월세 구간별 거래 수: ${hist.map((n, i) => `${histLabel(histEdges, i)}만 원 ${n}건`).join(', ')}`}>
+                    {hist.map((n, i) => (
+                      <div key={i} className={`hist-col${rent.count >= 5 && inRange(histEdges, i, rent.p25, rent.p75) ? ' on' : ''}`}>
+                        <div className="hist-plot">
+                          <span className="hist-bar" style={{ height: `${(n / maxH) * 100}%` }}>
+                            <span className="hist-n num">{n || ''}</span>
+                          </span>
+                        </div>
+                        <span className="hist-x num">{histLabel(histEdges, i)}</span>
                       </div>
-                      <span className="hist-x num">{histLabel(histEdges, i)}</span>
-                    </div>
-                  ))}
-                </div>
-                <figcaption>월세(만 원) 구간마다 실제로 맺은 원룸 계약 수예요.</figcaption>
-              </figure>
-            )}
-
-            <div className="kinds">
-              {[['officetel', '오피스텔 원룸'], ['villa', '빌라(연립·다세대) 원룸']].map(([k, label]) => {
-                const r = rent[k];
-                return (
-                  <div key={k} className="kind">
-                    <h3>{label}</h3>
-                    {r ? (
-                      <>
-                        <p className="num"><b>{r.count >= 5 ? `${r.p25}~${r.p75}만 원` : `중간값 ${r.p50}만 원`}</b></p>
-                        <p className="num muted">
-                          {r.count >= 5 && <>중간값 {r.p50}만 원<br /></>}
-                          보증금 중간값 {won(r.deposit)}만 원<br />
-                          전용 {r.area}㎡, 건물 {r.built}년 중간값<br />
-                          거래 {r.count}건
-                        </p>
-                      </>
-                    ) : (
-                      <p className="muted">최근 1년 거래 기록이 없어요.</p>
-                    )}
+                    ))}
                   </div>
-                );
-              })}
+                  <figcaption>
+                    월세(만 원) 구간마다 실제로 맺은 원룸 계약 수예요.
+                    {rent.count >= 5 && ` 진한 막대는 "보통"(${rent.p25}~${rent.p75}만 원)이 걸쳐 있는 구간이에요. 보통은 계약을 월세 순으로 줄 세웠을 때 가운데 절반이 들어가는 범위예요.`}
+                  </figcaption>
+                </figure>
+              )}
             </div>
+
+            <table className="kinds-table num">
+              <caption>방 종류별로 보면</caption>
+              <thead>
+                <tr><th scope="col"><span className="sr">항목</span></th><th scope="col">오피스텔 원룸</th><th scope="col">빌라(연립·다세대) 원룸</th></tr>
+              </thead>
+              <tbody>
+                {KIND_ROWS.map(([label, f]) => (
+                  <tr key={label}>
+                    <th scope="row">{label}</th>
+                    {['officetel', 'villa'].map((k) => <td key={k}>{rent[k] ? f(rent[k]) : '거래 없음'}</td>)}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
             {house && (
               <p className="muted small">
                 참고: 단독·다가구 주택 월세 계약은 {house.count}건, 중간값 {house.p50}만 원이에요. 면적 기준을 확인하는 중이라 원룸 숫자에는 넣지 않았어요.

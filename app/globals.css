@@ -341,3 +341,27 @@ main { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem 4rem; }
 .more:hover { border-color: var(--brand); }
 /* 머리 띠 바로 아래 첫 칸은 윗줄을 빼서 줄이 두 번 겹쳐 보이지 않게 */
 .school-head + .block { border-top: 0; padding-top: .25rem; }
+
+/* 동네 페이지 원룸 월세: 중간값 하나를 크게, 그래프는 "보통" 범위만 진하게, 방 종류는 표로 */
+.rent-hero { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 1.25rem 1.25rem .9rem; }
+.rent-big { margin: 0; font-size: 1.25rem; font-weight: 700; line-height: 1; }
+.rent-big b { font-size: 3.4rem; font-weight: 800; letter-spacing: -0.04em; margin-right: .15rem; }
+.rent-big-label { margin: .35rem 0 .9rem; font-size: .9rem; color: var(--muted); }
+.rent-sub { margin: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; font-size: .98rem; }
+.rent-sub b { font-weight: 800; }
+.rent-period { margin: .35rem 0 0; font-size: .82rem; color: var(--muted); }
+.hist-col .hist-bar { background: #c8dcd5; }
+.hist-col.on .hist-bar { background: var(--brand); }
+.hist-col.on .hist-n { color: var(--ink); font-weight: 700; }
+.kinds-table { width: 100%; border-collapse: collapse; margin: 1.25rem 0 .75rem; font-size: .95rem; }
+.kinds-table caption { text-align: left; font-weight: 700; font-size: 1rem; margin-bottom: .4rem; }
+.kinds-table th, .kinds-table td { text-align: left; padding: .55rem .5rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.kinds-table thead th { font-size: .88rem; color: var(--ink); border-bottom: 2px solid var(--ink); }
+.kinds-table tbody th { font-weight: 500; color: var(--muted); white-space: nowrap; width: 9.5rem; }
+.kinds-table tbody tr:first-child td { font-weight: 800; }
+@media (max-width: 560px) {
+  .kinds-table { font-size: .88rem; }
+  .kinds-table tbody th { width: auto; white-space: normal; }
+  .rent-big b { font-size: 2.9rem; }
+}
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
