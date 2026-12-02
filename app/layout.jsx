@@ -6,7 +6,7 @@ export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: `${SITE_NAME} — 부산 대학생 자취방 동네 비교`, template: `%s — ${SITE_NAME}` },
   description: SITE_DESC,
-  openGraph: { type: 'website', siteName: SITE_NAME, locale: 'ko_KR', images: [{ url: '/og.png', width: 1200, height: 630, alt: `${SITE_NAME}: 학교 앞에서 살까, 몇 정거장 떨어져 살까` }] },
+  openGraph: { type: 'website', siteName: SITE_NAME, locale: 'ko_KR', images: [{ url: '/og.png', width: 1200, height: 630, alt: `${SITE_NAME}: 자취방 보러 가기 전에, 동네부터` }] },
   twitter: { card: 'summary_large_image', images: ['/og.png'] },
   verification: {
     ...(SITE_VERIFICATION.google && { google: SITE_VERIFICATION.google }),

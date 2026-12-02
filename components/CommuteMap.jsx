@@ -72,7 +72,7 @@ export default function CommuteMap({ school, dongs, visible, highlight = [] }) {
           const [x, y] = P(d.lat, d.lng);
           const on = visible.has(d.id);
           return (
-            <Link key={d.id} href={`/dong/${d.id}/`} className={`map-dot${on ? '' : ' off'}`} aria-label={`${d.dong} ${d.min}분`}>
+            <Link key={d.id} href={`/dong/${d.id}/?s=${school.slug}`} className={`map-dot${on ? '' : ' off'}`} aria-label={`${d.dong} ${d.min}분`}>
               <title>{`${d.dong}(${d.gu}) 통학 ${d.min}분${d.rent ? `, 원룸 월세 중간값 ${d.rent.p50}만 원` : ''}`}</title>
               <circle cx={x} cy={y} r={r(d)} fill={bandOf(d.min).color} stroke={hl.has(d.id) ? '#15201c' : '#ffffff'} strokeWidth={hl.has(d.id) ? 2.5 : 1.2} />
               {labeled.has(d.id) && on && (

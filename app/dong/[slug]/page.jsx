@@ -1,9 +1,10 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { RouteBar, Legend } from '@/components/Route';
+import { Legend } from '@/components/Route';
 import { RentLine } from '@/components/SchoolExplorer';
 import StarterKit from '@/components/StarterKit';
 import RoomLinks from '@/components/RoomLinks';
+import SchoolCommute, { MySchoolNote } from '@/components/SchoolCommute';
 import { getDongs, getDongPage, MAX_MINUTES } from '@/lib/data';
 
 export function generateStaticParams() {
@@ -31,10 +32,6 @@ function histLabel(edges, i) {
   return `${edges[i - 1]}~${edges[i]}`;
 }
 
-function kakaoRoute(dong, s) {
-  return `https://map.kakao.com/link/by/traffic/${encodeURIComponent(dong.dong)},${dong.lat},${dong.lng}/${encodeURIComponent(s.name)},${s.lat},${s.lng}`;
-}
-
 const LEVEL = { many: '많은 편', mid: '보통', few: '적은 편' };
 
 export default async function DongPage({ params }) {
@@ -56,6 +53,7 @@ export default async function DongPage({ params }) {
             : `부산 지역 대학교까지 모두 ${MAX_MINUTES}분 넘게 걸리는 동네예요.`}
           {rent ? ` 원룸 월세 중간값은 ${rent.p50}만 원이에요.` : ''}
         </p>
+        <MySchoolNote toSchools={toSchools.map((s) => ({ slug: s.slug, name: s.name, min: s.min }))} />
       </section>
 
       <section className="block" aria-labelledby="h-rent">
@@ -153,27 +151,7 @@ export default async function DongPage({ params }) {
         {toSchools.length === 0 ? (
           <p className="empty">이 동네에서 계산한 통학 경로가 없어요.</p>
         ) : (
-          <ol className="dong-list">
-            {toSchools.map((s) => (
-              <li key={s.slug} className="dong">
-                <div className="dong-min num"><b>{s.min}</b><span>분</span></div>
-                <div>
-                  <div className="dong-title">
-                    <h3><Link href={`/school/${s.slug}/`}>{s.name}</Link></h3>
-                    <span>{s.kind}</span>
-                  </div>
-                  <RouteBar legs={s.legs} />
-                  {dong.lat != null && (
-                    <p className="dong-links">
-                      <a href={kakaoRoute(dong, s)} target="_blank" rel="noopener noreferrer">
-                        카카오맵에서 실제 경로 보기
-                      </a>
-                    </p>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ol>
+          <SchoolCommute dong={{ dong: dong.dong, lat: dong.lat, lng: dong.lng }} toSchools={toSchools} />
         )}
         <p className="muted small">공공데이터로 계산한 평일 출근 시간대 추정치예요. 계산 방법은 <Link href="/method/">여기</Link>에 정리했어요.</p>
       </section>

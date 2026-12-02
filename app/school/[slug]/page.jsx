@@ -46,7 +46,7 @@ export default async function SchoolPage({ params }) {
           {picks.map((p) => {
             const d = byId[p.id];
             return (
-              <Link key={p.key} href={`/dong/${d.id}/`} className="pick">
+              <Link key={p.key} href={`/dong/${d.id}/?s=${school.slug}`} className="pick">
                 <span className="pick-title">{p.title}</span>
                 <span className="pick-dong">{d.dong}<small>{d.gu}</small></span>
                 <RouteBar legs={d.legs} showText={false} compact />

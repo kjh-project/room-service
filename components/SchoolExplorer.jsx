@@ -1,12 +1,13 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { RouteBar, Legend } from './Route';
 import CommuteMap from './CommuteMap';
 
 const won = (n) => (n == null ? '-' : n.toLocaleString('ko-KR'));
 const FEW = 5; // 거래가 이보다 적으면 범위(보통 ○~○만 원) 대신 건수와 값만 보여줌
+const FIRST = 8; // 목록은 처음에 이만큼만 보여 주고 나머지는 "더 보기"로 (글이 너무 길어 집중이 흩어지지 않게)
 
 const KINDS = {
   all: { label: '원룸', option: '전체 원룸' },
@@ -62,6 +63,9 @@ export default function SchoolExplorer({ school, dongs, highlight }) {
   }, [dongs, maxMin, budget, kind, sort]);
 
   const visible = useMemo(() => new Set(list.map((d) => d.id)), [list]);
+  const [showAll, setShowAll] = useState(false);
+  useEffect(() => setShowAll(false), [maxMin, budget, kind, sort]); // 조건을 바꾸면 다시 처음 몇 곳만
+  const limit = showAll ? list.length : FIRST; // 숨긴 동네도 페이지 안에는 있음
 
   return (
     <>
@@ -103,17 +107,17 @@ export default function SchoolExplorer({ school, dongs, highlight }) {
         <p className="empty">조건에 맞는 동네가 없어요. 통학 시간을 늘리거나 월세 예산을 올려 보세요.</p>
       ) : (
         <ol className="dong-list">
-          {list.map((d) => {
+          {list.map((d, i) => {
             const r = pick(d.rent, kind);
             return (
-              <li key={d.id} className="dong">
+              <li key={d.id} className="dong" hidden={i >= limit}>
                 <div className="dong-min num">
                   <b>{d.min}</b>
                   <span>분</span>
                 </div>
                 <div>
                   <div className="dong-title">
-                    <h2><Link href={`/dong/${d.id}/`}>{d.dong}</Link></h2>
+                    <h2><Link href={`/dong/${d.id}/?s=${school.slug}`}>{d.dong}</Link></h2>
                     <span>{d.gu}</span>
                   </div>
                   <RouteBar legs={d.legs} />
@@ -121,14 +125,7 @@ export default function SchoolExplorer({ school, dongs, highlight }) {
                     <div className="rent">
                       <RentLine r={r} label={KINDS[kind].label} />
                       <p className="rent-kinds num">
-                        {kind === 'all' ? (
-                          <>
-                            {d.rent.officetel && <span>오피스텔 원룸 중간값 {d.rent.officetel.p50}만 원 (보증금 {won(d.rent.officetel.deposit)}만 원)</span>}
-                            {d.rent.villa && <span>빌라 원룸 중간값 {d.rent.villa.p50}만 원 (보증금 {won(d.rent.villa.deposit)}만 원)</span>}
-                          </>
-                        ) : (
-                          <span>보증금 중간값 {won(r.deposit)}만 원</span>
-                        )}
+                        <span>보증금 중간값 {won(r.deposit)}만 원</span>
                         {r.built && <span>건물 연식 중간값 {r.built}년</span>}
                         <span>거래 {r.count.toLocaleString('ko-KR')}건 기준</span>
                       </p>
@@ -138,13 +135,18 @@ export default function SchoolExplorer({ school, dongs, highlight }) {
                     <p className="rent-none">최근 1년 동안 이 조건의 원룸 월세 거래 기록이 없어요.</p>
                   )}
                   <p className="dong-links">
-                    <Link href={`/dong/${d.id}/`}>{d.dong} 자세히 보기</Link>
+                    <Link href={`/dong/${d.id}/?s=${school.slug}`}>{d.dong} 자세히 보기</Link>
                   </p>
                 </div>
               </li>
             );
           })}
         </ol>
+      )}
+      {list.length > limit && (
+        <button type="button" className="more" onClick={() => setShowAll(true)}>
+          나머지 동네 {list.length - limit}곳 더 보기
+        </button>
       )}
     </>
   );

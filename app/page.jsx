@@ -13,7 +13,7 @@ export default function Home() {
   return (
     <>
       <section className="home-hero">
-        <h1>학교 앞에서 살까, 몇 정거장 떨어져 살까</h1>
+        <h1>자취방 보러 가기 전에,<br /> 동네부터</h1>
         <p>
           부산에 있는 대학교마다 동네별 통학 시간과 원룸 월세를 한 화면에 모았어요. 버스·지하철 경로는 공공데이터로 계산했고, 월세는 실제로 신고된 계약이에요.
         </p>
@@ -25,7 +25,7 @@ export default function Home() {
         <section className="home-sample" aria-labelledby="h-sample">
           <h2 id="h-sample">{deu.school.name} 학생이라면</h2>
           {examples.map(({ p, d }) => (
-            <Link key={p.key} href={`/dong/${d.id}/`} className="sample-row">
+            <Link key={p.key} href={`/dong/${d.id}/?s=${deu.school.slug}`} className="sample-row">
               <span className="dong-min num"><b>{d.min}</b><span>분</span></span>
               <span className="sample-body">
                 <span className="pick-title">{p.title}</span>
