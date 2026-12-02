@@ -1,6 +1,6 @@
 import './globals.css';
 import Link from 'next/link';
-import { SITE_NAME, SITE_DESC, SITE_URL } from '@/lib/site';
+import { SITE_NAME, SITE_DESC, SITE_URL, CONTACT_EMAIL } from '@/lib/site';
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -28,6 +28,7 @@ export default function RootLayout({ children }) {
           <nav aria-label="사이트 메뉴">
             <Link href="/dong/">동네 전체</Link>
             <Link href="/method/">계산 방법</Link>
+            <Link href="/about/">소개</Link>
           </nav>
         </header>
         <main id="main">{children}</main>
@@ -36,6 +37,9 @@ export default function RootLayout({ children }) {
           <p>
             데이터 출처: 국토교통부 전월세 실거래가, 부산광역시 버스정보시스템, 부산교통공사 도시철도 정보, 소상공인시장진흥공단 상가(상권)정보,
             교육부 대학교 주소기반 좌표정보 (모두 공공데이터포털)
+          </p>
+          <p>
+            문의: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> · <Link href="/about/">사이트 소개</Link>
           </p>
         </footer>
       </body>
