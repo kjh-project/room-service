@@ -365,3 +365,29 @@ main { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem 4rem; }
   .rent-big b { font-size: 2.9rem; }
 }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* 동네 페이지 생활 편의: 한 줄 요약 + 항목마다 부산 동네 가운데 위치 */
+.amen-summary { margin: 0 0 .9rem; font-size: 1.05rem; font-weight: 600; }
+.amen-rows { list-style: none; margin: 0 0 .6rem; padding: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; }
+.lv-row { display: grid; grid-template-columns: 9.5rem 4.5rem 1fr 6.5rem; align-items: center; gap: .75rem; padding: .7rem 1rem; border-top: 1px solid var(--rule); }
+.lv-row:first-child { border-top: 0; }
+.amen-label { font-weight: 600; }
+.amen-n { text-align: right; color: var(--muted); }
+.amen-n b { font-size: 1.25rem; color: var(--ink); margin-right: .1rem; }
+.amen-track { position: relative; height: 8px; border-radius: 4px; background: #e6ebe9; }
+.amen-mid { position: absolute; left: 25%; width: 50%; top: 0; bottom: 0; background: #d3ddd9; }
+.amen-dot { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--muted); border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--muted); }
+.lv-many .amen-dot { background: var(--brand); box-shadow: 0 0 0 1px var(--brand); }
+.lv-few .amen-dot { background: #b0601f; box-shadow: 0 0 0 1px #b0601f; }
+.amen-lv { display: flex; flex-direction: column; font-size: .9rem; font-weight: 700; line-height: 1.3; }
+.lv-many .amen-lv { color: var(--brand-ink); }
+.lv-few .amen-lv { color: #8a4a1c; }
+.lv-mid .amen-lv { color: var(--muted); font-weight: 600; }
+.amen-lv small { font-size: .74rem; font-weight: 400; color: var(--muted); }
+@media (max-width: 560px) {
+  .lv-row { grid-template-columns: 1fr auto; grid-template-areas: "label n" "track lv"; gap: .35rem .75rem; }
+  .amen-label { grid-area: label; }
+  .amen-n { grid-area: n; }
+  .amen-track { grid-area: track; }
+  .amen-lv { grid-area: lv; text-align: right; }
+}

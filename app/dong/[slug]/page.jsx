@@ -33,6 +33,26 @@ function histLabel(edges, i) {
 
 const LEVEL = { many: '많은 편', mid: '보통', few: '적은 편' };
 
+// 받침 있으면 "은", 없으면 "는"
+const eunNeun = (w) => { const c = w.charCodeAt(w.length - 1) - 0xac00; return c >= 0 && c <= 11171 && c % 28 ? '은' : '는'; };
+const fmtMed = (v) => (Number.isInteger(v) ? v : v.toFixed(1));
+
+// 생활 편의 한 줄 요약: 부산 동네들과 비교해 많은 편·적은 편인 것만 이름으로
+function amenSummary(items) {
+  const names = (lv) => items.filter((a) => a.level === lv).map((a) => a.label);
+  const many = names('many');
+  const few = names('few');
+  const part = (list, word) => `${list.join(', ')}${eunNeun(list.at(-1))} ${word}`;
+  const head = '부산 동네들과 비교하면';
+  const rest = many.length + few.length < items.length ? ' 나머지는 보통이에요.' : '';
+  if (!many.length && !few.length) return `${head} 모두 보통 수준이에요.`;
+  if (many.length === items.length) return `${head} 모두 많은 편이에요.`;
+  if (few.length === items.length) return `${head} 모두 적은 편이에요.`;
+  if (many.length && few.length) return `${head} ${part(many, '많은 편이고')}, ${part(few, '적은 편이에요.')}${rest}`;
+  if (many.length) return `${head} ${part(many, '많은 편이에요.')}${rest}`;
+  return `${head} ${part(few, '적은 편이에요.')}${rest}`;
+}
+
 // 월세 분포 막대가 "보통" 범위(25%~75%)에 걸치는지. 구간 i = [앞 경계, 뒤 경계) 만 원
 function inRange(edges, i, lo, hi) {
   const a = i === 0 ? -Infinity : edges[i - 1];
@@ -139,18 +159,36 @@ export default async function DongPage({ params }) {
       {amenities && (
         <section className="block" aria-labelledby="h-life">
           <h2 id="h-life">생활 편의</h2>
-          <ul className="amen">
-            {amenities.items.map((a) => (
-              <li key={a.key}>
-                <b className="num">{a.n.toLocaleString('ko-KR')}</b>
-                <span>{a.label}</span>
-                {a.level && <em className={`lv lv-${a.level}`}>{LEVEL[a.level]}</em>}
-              </li>
-            ))}
-          </ul>
+          {amenities.radius ? (
+            <>
+              <p className="amen-summary">{amenSummary(amenities.items)}</p>
+              <ul className="amen-rows">
+                {amenities.items.map((a) => (
+                  <li key={a.key} className={`lv-row lv-${a.level}`}>
+                    <span className="amen-label">{a.label}</span>
+                    <span className="amen-n num"><b>{a.n.toLocaleString('ko-KR')}</b>곳</span>
+                    <span className="amen-track" aria-hidden="true">
+                      <i className="amen-mid" />
+                      <i className="amen-dot" style={{ left: `${Math.round(a.pos * 100)}%` }} />
+                    </span>
+                    <span className="amen-lv">{LEVEL[a.level]}<small className="num">부산 중간값 {fmtMed(a.median)}곳</small></span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : (
+            <ul className="amen">
+              {amenities.items.map((a) => (
+                <li key={a.key}>
+                  <b className="num">{a.n.toLocaleString('ko-KR')}</b>
+                  <span>{a.label}</span>
+                </li>
+              ))}
+            </ul>
+          )}
           {amenities.radius ? (
             <p className="muted small">
-              동네 중심(가게가 모인 곳)에서 직선 {amenities.radius}m 안에 영업 중인 가게 수예요. 많은 편·적은 편은 부산 {amenities.total}개 동네 가운데 위쪽·아래쪽 4분의 1이에요.
+              동네 중심(가게가 모인 곳)에서 직선 {amenities.radius}m 안에 영업 중인 가게 수예요. 막대의 점은 부산 {amenities.total}개 동네 가운데 이 동네가 어디쯤인지 보여 줘요(오른쪽일수록 많음). 위쪽 4분의 1이면 많은 편, 아래쪽 4분의 1이면 적은 편, 가운데 칠한 부분이 보통이에요.
               동네 끝자락은 중심보다 가게가 적을 수 있어요. 출처: 소상공인시장진흥공단 상가(상권)정보
             </p>
           ) : (
