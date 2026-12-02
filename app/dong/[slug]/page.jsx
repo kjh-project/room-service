@@ -35,6 +35,8 @@ function kakaoRoute(dong, s) {
   return `https://map.kakao.com/link/by/traffic/${encodeURIComponent(dong.dong)},${dong.lat},${dong.lng}/${encodeURIComponent(s.name)},${s.lat},${s.lng}`;
 }
 
+const LEVEL = { many: '많은 편', mid: '보통', few: '적은 편' };
+
 export default async function DongPage({ params }) {
   const { slug } = await params;
   const p = getDongPage(slug);
@@ -126,11 +128,22 @@ export default async function DongPage({ params }) {
         <section className="block" aria-labelledby="h-life">
           <h2 id="h-life">생활 편의</h2>
           <ul className="amen">
-            {amenities.map((a) => (
-              <li key={a.key}><b className="num">{a.n.toLocaleString('ko-KR')}</b><span>{a.label}</span></li>
+            {amenities.items.map((a) => (
+              <li key={a.key}>
+                <b className="num">{a.n.toLocaleString('ko-KR')}</b>
+                <span>{a.label}</span>
+                {a.level && <em className={`lv lv-${a.level}`}>{LEVEL[a.level]}</em>}
+              </li>
             ))}
           </ul>
-          <p className="muted small">소상공인시장진흥공단 상가(상권)정보에 영업 중으로 등록된 가게 수예요. 동네 넓이에 따라 차이가 커서 대략적인 분위기로 봐 주세요.</p>
+          {amenities.radius ? (
+            <p className="muted small">
+              동네 중심(가게가 모인 곳)에서 직선 {amenities.radius}m 안에 영업 중인 가게 수예요. 많은 편·적은 편은 부산 {amenities.total}개 동네 가운데 위쪽·아래쪽 4분의 1이에요.
+              동네 끝자락은 중심보다 가게가 적을 수 있어요. 출처: 소상공인시장진흥공단 상가(상권)정보
+            </p>
+          ) : (
+            <p className="muted small">소상공인시장진흥공단 상가(상권)정보에 영업 중으로 등록된 가게 수예요. 동네 넓이에 따라 차이가 커서 대략적인 분위기로 봐 주세요.</p>
+          )}
         </section>
       )}
 

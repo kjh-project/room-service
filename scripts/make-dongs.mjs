@@ -19,6 +19,7 @@ const CONFIG = {
   rawDir: 'raw',
   outDir: 'data',
   minStores: 30, // 가게가 이보다 적은 동네는 중심점이 부정확해서 뺌
+  nearRadiusM: 500, // 생활 편의를 셀 반경: 동네 중심에서 직선 500m (동네 넓이와 상관없이 같은 기준으로 비교하려고)
 };
 
 // 생활 편의: 상가정보 업종 소분류(없으면 중분류) 이름으로 셈. 실제 업종 이름은 실행 결과의 "예시"로 확인
@@ -147,6 +148,25 @@ function col(header, names, file, optional = false) {
   throw new Error(`${path.basename(file)}에서 "${names.join(' 또는 ')}" 열을 못 찾았어요. 열 이름: ${header.join(', ')}`);
 }
 
+// 두 좌표 사이 직선거리(m). 부산 범위에서는 이 근사로 충분히 정확함
+export function distM(lat1, lng1, lat2, lng2) {
+  const R = 6371000;
+  const x = ((lng2 - lng1) * Math.PI / 180) * Math.cos(((lat1 + lat2) / 2) * Math.PI / 180);
+  const y = (lat2 - lat1) * Math.PI / 180;
+  return Math.sqrt(x * x + y * y) * R;
+}
+
+// 중심에서 radius 안에 있는 생활 편의 가게 수 (동네 경계와 상관없이 셈)
+export function countNear(center, points, keys, radius) {
+  const out = Object.fromEntries(keys.map((k) => [k, 0]));
+  const dLat = radius / 111000;
+  for (const p of points) {
+    if (Math.abs(p.lat - center.lat) > dLat) continue; // 빠른 거르기
+    if (distM(center.lat, center.lng, p.lat, p.lng) <= radius) out[p.key] += 1;
+  }
+  return out;
+}
+
 const median = (arr) => {
   const a = [...arr].sort((x, y) => x - y);
   const m = Math.floor(a.length / 2);
@@ -180,6 +200,7 @@ export function main() {
   const iCat = col(s.header, ['상권업종소분류명', '업종소분류명'], store.f, true);
   const iCat2 = col(s.header, ['상권업종중분류명', '업종중분류명'], store.f, true);
   const amenityExamples = Object.fromEntries(AMENITIES.map((a) => [a.key, new Map()]));
+  const amenityPoints = []; // 반경 안 개수를 세려고 생활 편의 가게 좌표를 모아 둠
 
   const groups = {};
   for (const r of s.rows) {
@@ -194,6 +215,7 @@ export function main() {
       for (const a of AMENITIES) {
         if (a.re.test(cat) && !(a.not && a.not.test(cat))) {
           g.amen[a.key] = (g.amen[a.key] ?? 0) + 1;
+          amenityPoints.push({ key: a.key, lat, lng });
           const ex = amenityExamples[a.key];
           ex.set(cat, (ex.get(cat) ?? 0) + 1);
           break;
@@ -220,6 +242,8 @@ export function main() {
     });
   }
   dongs.sort((a, b) => a.lawd.localeCompare(b.lawd) || a.dong.localeCompare(b.dong, 'ko'));
+  const amenityKeys = AMENITIES.map((a) => a.key);
+  for (const d of dongs) d.near = countNear(d, amenityPoints, amenityKeys, CONFIG.nearRadiusM);
 
   // ── 부산 대학교 ──
   const u = readCsv(univ.text, univ.f, ['학교명', '위도']);
@@ -261,6 +285,7 @@ export function main() {
   fs.writeFileSync(dongFile, JSON.stringify({
     rule: '동네 = 법정동("○가"는 합침), 중심점 = 그 동네 가게 좌표의 중앙값',
     amenityLabels: Object.fromEntries(AMENITIES.map((a) => [a.key, a.label])),
+    nearRadiusM: CONFIG.nearRadiusM,
     amenityRule: AMENITIES.map((a) => `${a.label}: 상가정보 업종 소분류 이름에 /${a.re.source}/${a.not ? ` (제외 /${a.not.source}/)` : ''}`),
     source: path.basename(store.f),
     dongs, skipped,
@@ -278,6 +303,16 @@ export function main() {
       const total = ex.reduce((t, [, n]) => t + n, 0);
       console.log(`  ${a.label} ${total}개: ${ex.slice(0, 4).map(([k, n]) => `${k}(${n})`).join(', ') || '없음'}`);
     }
+  }
+  if (amenityPoints.length) {
+    console.log(`동네 중심에서 ${CONFIG.nearRadiusM}m 안 생활 편의 (부산 동네 ${dongs.length}곳의 25%·중앙·75%):`);
+    for (const a of AMENITIES) {
+      const v = dongs.map((d) => d.near[a.key]).sort((x, y) => x - y);
+      const q = (p) => v[Math.min(v.length - 1, Math.floor(p * (v.length - 1)))];
+      console.log(`  ${a.label} ${q(0.25)}·${q(0.5)}·${q(0.75)}`);
+    }
+    const ex = dongs.find((d) => d.dong === '가야동');
+    if (ex) console.log(`  예) 가야동: ${AMENITIES.map((a) => `${a.label} ${ex.near[a.key]}`).join(', ')}`);
   }
   console.log(`가게가 ${CONFIG.minStores}개 미만이라 뺀 동네 ${skipped.length}개: ${skipped.join(', ') || '없음'}`);
   console.log(`\n부산 대학교 ${schools.length}곳:`);
