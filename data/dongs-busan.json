@@ -10,6 +10,7 @@
     "cafe": "카페",
     "gym": "헬스장"
   },
+  "nearRadiusM": 500,
   "amenityRule": [
     "편의점: 상가정보 업종 소분류 이름에 /편의점/",
     "빨래방·세탁소: 상가정보 업종 소분류 이름에 /빨래|세탁/",
@@ -43,6 +44,16 @@
         "study": 0,
         "cafe": 13,
         "gym": 1
+      },
+      "near": {
+        "convenience": 28,
+        "laundry": 3,
+        "clinic": 27,
+        "pharmacy": 27,
+        "grocery": 51,
+        "study": 0,
+        "cafe": 156,
+        "gym": 11
       }
     },
     {
@@ -69,6 +80,16 @@
         "study": 0,
         "cafe": 55,
         "gym": 1
+      },
+      "near": {
+        "convenience": 34,
+        "laundry": 3,
+        "clinic": 43,
+        "pharmacy": 29,
+        "grocery": 68,
+        "study": 0,
+        "cafe": 129,
+        "gym": 6
       }
     },
     {
@@ -91,6 +112,16 @@
         "study": 0,
         "cafe": 3,
         "gym": 0
+      },
+      "near": {
+        "convenience": 27,
+        "laundry": 15,
+        "clinic": 2,
+        "pharmacy": 13,
+        "grocery": 23,
+        "study": 0,
+        "cafe": 56,
+        "gym": 2
       }
     },
     {
@@ -115,6 +146,16 @@
         "study": 0,
         "cafe": 20,
         "gym": 4
+      },
+      "near": {
+        "convenience": 16,
+        "laundry": 8,
+        "clinic": 9,
+        "pharmacy": 22,
+        "grocery": 88,
+        "study": 0,
+        "cafe": 151,
+        "gym": 9
       }
     },
     {
@@ -140,6 +181,16 @@
         "study": 0,
         "cafe": 24,
         "gym": 1
+      },
+      "near": {
+        "convenience": 29,
+        "laundry": 10,
+        "clinic": 15,
+        "pharmacy": 17,
+        "grocery": 39,
+        "study": 0,
+        "cafe": 159,
+        "gym": 12
       }
     },
     {
@@ -163,6 +214,16 @@
         "study": 1,
         "cafe": 22,
         "gym": 1
+      },
+      "near": {
+        "convenience": 24,
+        "laundry": 17,
+        "clinic": 8,
+        "pharmacy": 15,
+        "grocery": 83,
+        "study": 7,
+        "cafe": 80,
+        "gym": 6
       }
     },
     {
@@ -187,6 +248,16 @@
         "study": 0,
         "cafe": 39,
         "gym": 3
+      },
+      "near": {
+        "convenience": 39,
+        "laundry": 12,
+        "clinic": 25,
+        "pharmacy": 29,
+        "grocery": 108,
+        "study": 0,
+        "cafe": 140,
+        "gym": 9
       }
     },
     {
@@ -211,6 +282,16 @@
         "study": 0,
         "cafe": 20,
         "gym": 0
+      },
+      "near": {
+        "convenience": 38,
+        "laundry": 6,
+        "clinic": 30,
+        "pharmacy": 34,
+        "grocery": 99,
+        "study": 0,
+        "cafe": 156,
+        "gym": 10
       }
     },
     {
@@ -231,6 +312,16 @@
         "grocery": 14,
         "study": 0,
         "cafe": 8,
+        "gym": 1
+      },
+      "near": {
+        "convenience": 26,
+        "laundry": 11,
+        "clinic": 1,
+        "pharmacy": 8,
+        "grocery": 25,
+        "study": 0,
+        "cafe": 36,
         "gym": 1
       }
     },
@@ -259,6 +350,16 @@
         "study": 0,
         "cafe": 110,
         "gym": 6
+      },
+      "near": {
+        "convenience": 23,
+        "laundry": 10,
+        "clinic": 2,
+        "pharmacy": 8,
+        "grocery": 25,
+        "study": 0,
+        "cafe": 108,
+        "gym": 6
       }
     },
     {
@@ -281,6 +382,16 @@
         "study": 0,
         "cafe": 17,
         "gym": 1
+      },
+      "near": {
+        "convenience": 41,
+        "laundry": 4,
+        "clinic": 37,
+        "pharmacy": 33,
+        "grocery": 102,
+        "study": 0,
+        "cafe": 163,
+        "gym": 11
       }
     },
     {
@@ -301,6 +412,16 @@
         "grocery": 26,
         "study": 0,
         "cafe": 13,
+        "gym": 0
+      },
+      "near": {
+        "convenience": 2,
+        "laundry": 1,
+        "clinic": 1,
+        "pharmacy": 3,
+        "grocery": 16,
+        "study": 0,
+        "cafe": 7,
         "gym": 0
       }
     },
@@ -325,6 +446,16 @@
         "study": 5,
         "cafe": 38,
         "gym": 4
+      },
+      "near": {
+        "convenience": 14,
+        "laundry": 10,
+        "clinic": 8,
+        "pharmacy": 13,
+        "grocery": 17,
+        "study": 10,
+        "cafe": 43,
+        "gym": 7
       }
     },
     {
@@ -348,6 +479,16 @@
         "study": 4,
         "cafe": 24,
         "gym": 3
+      },
+      "near": {
+        "convenience": 23,
+        "laundry": 13,
+        "clinic": 6,
+        "pharmacy": 29,
+        "grocery": 36,
+        "study": 8,
+        "cafe": 70,
+        "gym": 3
       }
     },
     {
@@ -370,6 +511,16 @@
         "study": 1,
         "cafe": 10,
         "gym": 0
+      },
+      "near": {
+        "convenience": 18,
+        "laundry": 14,
+        "clinic": 6,
+        "pharmacy": 13,
+        "grocery": 26,
+        "study": 7,
+        "cafe": 57,
+        "gym": 5
       }
     },
     {
@@ -393,6 +544,16 @@
         "study": 8,
         "cafe": 59,
         "gym": 4
+      },
+      "near": {
+        "convenience": 15,
+        "laundry": 8,
+        "clinic": 9,
+        "pharmacy": 22,
+        "grocery": 14,
+        "study": 9,
+        "cafe": 51,
+        "gym": 5
       }
     },
     {
@@ -415,6 +576,16 @@
         "study": 0,
         "cafe": 20,
         "gym": 0
+      },
+      "near": {
+        "convenience": 11,
+        "laundry": 11,
+        "clinic": 3,
+        "pharmacy": 24,
+        "grocery": 21,
+        "study": 3,
+        "cafe": 43,
+        "gym": 4
       }
     },
     {
@@ -436,6 +607,16 @@
         "study": 2,
         "cafe": 44,
         "gym": 4
+      },
+      "near": {
+        "convenience": 7,
+        "laundry": 2,
+        "clinic": 0,
+        "pharmacy": 3,
+        "grocery": 6,
+        "study": 2,
+        "cafe": 18,
+        "gym": 3
       }
     },
     {
@@ -457,6 +638,16 @@
         "study": 0,
         "cafe": 3,
         "gym": 0
+      },
+      "near": {
+        "convenience": 15,
+        "laundry": 11,
+        "clinic": 13,
+        "pharmacy": 27,
+        "grocery": 26,
+        "study": 1,
+        "cafe": 29,
+        "gym": 3
       }
     },
     {
@@ -480,6 +671,16 @@
         "study": 0,
         "cafe": 19,
         "gym": 1
+      },
+      "near": {
+        "convenience": 29,
+        "laundry": 7,
+        "clinic": 26,
+        "pharmacy": 24,
+        "grocery": 45,
+        "study": 0,
+        "cafe": 58,
+        "gym": 6
       }
     },
     {
@@ -505,6 +706,16 @@
         "study": 2,
         "cafe": 13,
         "gym": 2
+      },
+      "near": {
+        "convenience": 40,
+        "laundry": 15,
+        "clinic": 27,
+        "pharmacy": 36,
+        "grocery": 55,
+        "study": 2,
+        "cafe": 72,
+        "gym": 7
       }
     },
     {
@@ -525,6 +736,16 @@
         "grocery": 47,
         "study": 2,
         "cafe": 61,
+        "gym": 7
+      },
+      "near": {
+        "convenience": 23,
+        "laundry": 6,
+        "clinic": 19,
+        "pharmacy": 21,
+        "grocery": 32,
+        "study": 2,
+        "cafe": 59,
         "gym": 7
       }
     },
@@ -547,6 +768,16 @@
         "study": 3,
         "cafe": 43,
         "gym": 4
+      },
+      "near": {
+        "convenience": 16,
+        "laundry": 5,
+        "clinic": 10,
+        "pharmacy": 23,
+        "grocery": 16,
+        "study": 3,
+        "cafe": 40,
+        "gym": 4
       }
     },
     {
@@ -568,6 +799,16 @@
         "study": 0,
         "cafe": 10,
         "gym": 0
+      },
+      "near": {
+        "convenience": 6,
+        "laundry": 3,
+        "clinic": 5,
+        "pharmacy": 16,
+        "grocery": 19,
+        "study": 0,
+        "cafe": 19,
+        "gym": 1
       }
     },
     {
@@ -589,6 +830,16 @@
         "study": 5,
         "cafe": 112,
         "gym": 12
+      },
+      "near": {
+        "convenience": 28,
+        "laundry": 9,
+        "clinic": 10,
+        "pharmacy": 14,
+        "grocery": 34,
+        "study": 4,
+        "cafe": 69,
+        "gym": 11
       }
     },
     {
@@ -612,6 +863,16 @@
         "study": 1,
         "cafe": 16,
         "gym": 3
+      },
+      "near": {
+        "convenience": 23,
+        "laundry": 11,
+        "clinic": 14,
+        "pharmacy": 23,
+        "grocery": 37,
+        "study": 2,
+        "cafe": 69,
+        "gym": 4
       }
     },
     {
@@ -634,6 +895,16 @@
         "study": 0,
         "cafe": 34,
         "gym": 0
+      },
+      "near": {
+        "convenience": 23,
+        "laundry": 11,
+        "clinic": 21,
+        "pharmacy": 23,
+        "grocery": 32,
+        "study": 2,
+        "cafe": 70,
+        "gym": 4
       }
     },
     {
@@ -656,6 +927,16 @@
         "study": 0,
         "cafe": 6,
         "gym": 0
+      },
+      "near": {
+        "convenience": 11,
+        "laundry": 6,
+        "clinic": 3,
+        "pharmacy": 6,
+        "grocery": 15,
+        "study": 1,
+        "cafe": 39,
+        "gym": 2
       }
     },
     {
@@ -677,6 +958,16 @@
         "study": 8,
         "cafe": 67,
         "gym": 9
+      },
+      "near": {
+        "convenience": 10,
+        "laundry": 5,
+        "clinic": 6,
+        "pharmacy": 10,
+        "grocery": 15,
+        "study": 3,
+        "cafe": 28,
+        "gym": 8
       }
     },
     {
@@ -702,6 +993,16 @@
         "study": 1,
         "cafe": 25,
         "gym": 1
+      },
+      "near": {
+        "convenience": 13,
+        "laundry": 10,
+        "clinic": 21,
+        "pharmacy": 19,
+        "grocery": 25,
+        "study": 1,
+        "cafe": 60,
+        "gym": 3
       }
     },
     {
@@ -724,6 +1025,16 @@
         "grocery": 18,
         "study": 0,
         "cafe": 2,
+        "gym": 0
+      },
+      "near": {
+        "convenience": 3,
+        "laundry": 3,
+        "clinic": 1,
+        "pharmacy": 8,
+        "grocery": 27,
+        "study": 1,
+        "cafe": 12,
         "gym": 0
       }
     },
@@ -749,6 +1060,16 @@
         "study": 1,
         "cafe": 43,
         "gym": 2
+      },
+      "near": {
+        "convenience": 16,
+        "laundry": 7,
+        "clinic": 12,
+        "pharmacy": 24,
+        "grocery": 37,
+        "study": 2,
+        "cafe": 41,
+        "gym": 3
       }
     },
     {
@@ -769,6 +1090,16 @@
         "grocery": 30,
         "study": 2,
         "cafe": 31,
+        "gym": 1
+      },
+      "near": {
+        "convenience": 14,
+        "laundry": 5,
+        "clinic": 1,
+        "pharmacy": 7,
+        "grocery": 18,
+        "study": 1,
+        "cafe": 13,
         "gym": 1
       }
     },
@@ -791,6 +1122,16 @@
         "study": 5,
         "cafe": 51,
         "gym": 5
+      },
+      "near": {
+        "convenience": 21,
+        "laundry": 7,
+        "clinic": 5,
+        "pharmacy": 6,
+        "grocery": 19,
+        "study": 4,
+        "cafe": 31,
+        "gym": 2
       }
     },
     {
@@ -812,6 +1153,16 @@
         "study": 10,
         "cafe": 71,
         "gym": 10
+      },
+      "near": {
+        "convenience": 20,
+        "laundry": 10,
+        "clinic": 17,
+        "pharmacy": 15,
+        "grocery": 24,
+        "study": 6,
+        "cafe": 41,
+        "gym": 8
       }
     },
     {
@@ -833,6 +1184,16 @@
         "study": 4,
         "cafe": 50,
         "gym": 12
+      },
+      "near": {
+        "convenience": 11,
+        "laundry": 8,
+        "clinic": 20,
+        "pharmacy": 14,
+        "grocery": 32,
+        "study": 3,
+        "cafe": 32,
+        "gym": 9
       }
     },
     {
@@ -854,6 +1215,16 @@
         "study": 0,
         "cafe": 10,
         "gym": 0
+      },
+      "near": {
+        "convenience": 13,
+        "laundry": 4,
+        "clinic": 10,
+        "pharmacy": 8,
+        "grocery": 24,
+        "study": 4,
+        "cafe": 32,
+        "gym": 5
       }
     },
     {
@@ -875,6 +1246,16 @@
         "study": 0,
         "cafe": 68,
         "gym": 10
+      },
+      "near": {
+        "convenience": 28,
+        "laundry": 6,
+        "clinic": 25,
+        "pharmacy": 25,
+        "grocery": 36,
+        "study": 1,
+        "cafe": 66,
+        "gym": 11
       }
     },
     {
@@ -896,6 +1277,16 @@
         "study": 6,
         "cafe": 35,
         "gym": 10
+      },
+      "near": {
+        "convenience": 11,
+        "laundry": 8,
+        "clinic": 19,
+        "pharmacy": 11,
+        "grocery": 25,
+        "study": 3,
+        "cafe": 30,
+        "gym": 8
       }
     },
     {
@@ -917,6 +1308,16 @@
         "study": 13,
         "cafe": 239,
         "gym": 26
+      },
+      "near": {
+        "convenience": 71,
+        "laundry": 8,
+        "clinic": 244,
+        "pharmacy": 59,
+        "grocery": 52,
+        "study": 11,
+        "cafe": 216,
+        "gym": 41
       }
     },
     {
@@ -938,6 +1339,16 @@
         "study": 7,
         "cafe": 98,
         "gym": 17
+      },
+      "near": {
+        "convenience": 32,
+        "laundry": 13,
+        "clinic": 22,
+        "pharmacy": 21,
+        "grocery": 26,
+        "study": 4,
+        "cafe": 64,
+        "gym": 14
       }
     },
     {
@@ -959,6 +1370,16 @@
         "study": 2,
         "cafe": 24,
         "gym": 4
+      },
+      "near": {
+        "convenience": 7,
+        "laundry": 6,
+        "clinic": 10,
+        "pharmacy": 12,
+        "grocery": 12,
+        "study": 3,
+        "cafe": 32,
+        "gym": 5
       }
     },
     {
@@ -980,6 +1401,16 @@
         "study": 10,
         "cafe": 218,
         "gym": 47
+      },
+      "near": {
+        "convenience": 34,
+        "laundry": 11,
+        "clinic": 5,
+        "pharmacy": 4,
+        "grocery": 24,
+        "study": 7,
+        "cafe": 220,
+        "gym": 38
       }
     },
     {
@@ -1000,6 +1431,16 @@
         "grocery": 26,
         "study": 3,
         "cafe": 40,
+        "gym": 7
+      },
+      "near": {
+        "convenience": 14,
+        "laundry": 6,
+        "clinic": 5,
+        "pharmacy": 8,
+        "grocery": 18,
+        "study": 1,
+        "cafe": 30,
         "gym": 7
       }
     },
@@ -1022,6 +1463,16 @@
         "study": 1,
         "cafe": 15,
         "gym": 6
+      },
+      "near": {
+        "convenience": 7,
+        "laundry": 6,
+        "clinic": 8,
+        "pharmacy": 5,
+        "grocery": 10,
+        "study": 1,
+        "cafe": 23,
+        "gym": 3
       }
     },
     {
@@ -1043,6 +1494,16 @@
         "study": 12,
         "cafe": 53,
         "gym": 15
+      },
+      "near": {
+        "convenience": 23,
+        "laundry": 2,
+        "clinic": 26,
+        "pharmacy": 21,
+        "grocery": 16,
+        "study": 7,
+        "cafe": 71,
+        "gym": 12
       }
     },
     {
@@ -1064,6 +1525,16 @@
         "study": 2,
         "cafe": 34,
         "gym": 2
+      },
+      "near": {
+        "convenience": 12,
+        "laundry": 8,
+        "clinic": 6,
+        "pharmacy": 8,
+        "grocery": 20,
+        "study": 1,
+        "cafe": 27,
+        "gym": 1
       }
     },
     {
@@ -1085,6 +1556,16 @@
         "study": 1,
         "cafe": 18,
         "gym": 1
+      },
+      "near": {
+        "convenience": 15,
+        "laundry": 3,
+        "clinic": 31,
+        "pharmacy": 19,
+        "grocery": 27,
+        "study": 5,
+        "cafe": 63,
+        "gym": 12
       }
     },
     {
@@ -1106,6 +1587,16 @@
         "study": 21,
         "cafe": 100,
         "gym": 19
+      },
+      "near": {
+        "convenience": 19,
+        "laundry": 12,
+        "clinic": 27,
+        "pharmacy": 22,
+        "grocery": 26,
+        "study": 16,
+        "cafe": 78,
+        "gym": 16
       }
     },
     {
@@ -1127,6 +1618,16 @@
         "study": 1,
         "cafe": 35,
         "gym": 5
+      },
+      "near": {
+        "convenience": 19,
+        "laundry": 5,
+        "clinic": 34,
+        "pharmacy": 19,
+        "grocery": 30,
+        "study": 4,
+        "cafe": 59,
+        "gym": 8
       }
     },
     {
@@ -1148,6 +1649,16 @@
         "study": 11,
         "cafe": 102,
         "gym": 12
+      },
+      "near": {
+        "convenience": 10,
+        "laundry": 6,
+        "clinic": 8,
+        "pharmacy": 8,
+        "grocery": 22,
+        "study": 3,
+        "cafe": 37,
+        "gym": 5
       }
     },
     {
@@ -1169,6 +1680,16 @@
         "study": 14,
         "cafe": 148,
         "gym": 36
+      },
+      "near": {
+        "convenience": 15,
+        "laundry": 7,
+        "clinic": 10,
+        "pharmacy": 8,
+        "grocery": 17,
+        "study": 4,
+        "cafe": 38,
+        "gym": 9
       }
     },
     {
@@ -1190,6 +1711,16 @@
         "study": 0,
         "cafe": 1,
         "gym": 0
+      },
+      "near": {
+        "convenience": 7,
+        "laundry": 3,
+        "clinic": 22,
+        "pharmacy": 13,
+        "grocery": 27,
+        "study": 2,
+        "cafe": 32,
+        "gym": 6
       }
     },
     {
@@ -1211,6 +1742,16 @@
         "study": 0,
         "cafe": 9,
         "gym": 2
+      },
+      "near": {
+        "convenience": 2,
+        "laundry": 1,
+        "clinic": 3,
+        "pharmacy": 5,
+        "grocery": 3,
+        "study": 0,
+        "cafe": 5,
+        "gym": 1
       }
     },
     {
@@ -1232,6 +1773,16 @@
         "study": 24,
         "cafe": 237,
         "gym": 44
+      },
+      "near": {
+        "convenience": 33,
+        "laundry": 16,
+        "clinic": 47,
+        "pharmacy": 17,
+        "grocery": 28,
+        "study": 9,
+        "cafe": 86,
+        "gym": 20
       }
     },
     {
@@ -1253,6 +1804,16 @@
         "study": 4,
         "cafe": 78,
         "gym": 9
+      },
+      "near": {
+        "convenience": 10,
+        "laundry": 7,
+        "clinic": 2,
+        "pharmacy": 5,
+        "grocery": 18,
+        "study": 1,
+        "cafe": 18,
+        "gym": 1
       }
     },
     {
@@ -1273,6 +1834,16 @@
         "grocery": 11,
         "study": 0,
         "cafe": 10,
+        "gym": 0
+      },
+      "near": {
+        "convenience": 3,
+        "laundry": 3,
+        "clinic": 1,
+        "pharmacy": 0,
+        "grocery": 8,
+        "study": 0,
+        "cafe": 9,
         "gym": 0
       }
     },
@@ -1295,6 +1866,16 @@
         "study": 13,
         "cafe": 97,
         "gym": 12
+      },
+      "near": {
+        "convenience": 12,
+        "laundry": 5,
+        "clinic": 14,
+        "pharmacy": 16,
+        "grocery": 26,
+        "study": 3,
+        "cafe": 30,
+        "gym": 5
       }
     },
     {
@@ -1316,6 +1897,16 @@
         "study": 0,
         "cafe": 12,
         "gym": 1
+      },
+      "near": {
+        "convenience": 6,
+        "laundry": 3,
+        "clinic": 0,
+        "pharmacy": 5,
+        "grocery": 5,
+        "study": 0,
+        "cafe": 7,
+        "gym": 2
       }
     },
     {
@@ -1337,6 +1928,16 @@
         "study": 7,
         "cafe": 84,
         "gym": 9
+      },
+      "near": {
+        "convenience": 9,
+        "laundry": 3,
+        "clinic": 0,
+        "pharmacy": 5,
+        "grocery": 21,
+        "study": 3,
+        "cafe": 23,
+        "gym": 4
       }
     },
     {
@@ -1358,6 +1959,16 @@
         "study": 4,
         "cafe": 21,
         "gym": 3
+      },
+      "near": {
+        "convenience": 10,
+        "laundry": 3,
+        "clinic": 3,
+        "pharmacy": 4,
+        "grocery": 6,
+        "study": 2,
+        "cafe": 4,
+        "gym": 2
       }
     },
     {
@@ -1379,6 +1990,16 @@
         "study": 6,
         "cafe": 89,
         "gym": 13
+      },
+      "near": {
+        "convenience": 28,
+        "laundry": 5,
+        "clinic": 43,
+        "pharmacy": 31,
+        "grocery": 31,
+        "study": 3,
+        "cafe": 81,
+        "gym": 10
       }
     },
     {
@@ -1400,6 +2021,16 @@
         "study": 9,
         "cafe": 47,
         "gym": 8
+      },
+      "near": {
+        "convenience": 9,
+        "laundry": 8,
+        "clinic": 9,
+        "pharmacy": 14,
+        "grocery": 31,
+        "study": 7,
+        "cafe": 28,
+        "gym": 6
       }
     },
     {
@@ -1421,6 +2052,16 @@
         "study": 30,
         "cafe": 89,
         "gym": 35
+      },
+      "near": {
+        "convenience": 19,
+        "laundry": 7,
+        "clinic": 32,
+        "pharmacy": 19,
+        "grocery": 23,
+        "study": 15,
+        "cafe": 54,
+        "gym": 27
       }
     },
     {
@@ -1442,6 +2083,16 @@
         "study": 3,
         "cafe": 48,
         "gym": 3
+      },
+      "near": {
+        "convenience": 6,
+        "laundry": 4,
+        "clinic": 3,
+        "pharmacy": 9,
+        "grocery": 17,
+        "study": 2,
+        "cafe": 20,
+        "gym": 0
       }
     },
     {
@@ -1463,6 +2114,16 @@
         "study": 12,
         "cafe": 75,
         "gym": 20
+      },
+      "near": {
+        "convenience": 8,
+        "laundry": 3,
+        "clinic": 13,
+        "pharmacy": 8,
+        "grocery": 4,
+        "study": 8,
+        "cafe": 19,
+        "gym": 5
       }
     },
     {
@@ -1483,6 +2144,16 @@
         "grocery": 0,
         "study": 0,
         "cafe": 4,
+        "gym": 0
+      },
+      "near": {
+        "convenience": 0,
+        "laundry": 2,
+        "clinic": 0,
+        "pharmacy": 0,
+        "grocery": 0,
+        "study": 0,
+        "cafe": 1,
         "gym": 0
       }
     },
@@ -1505,6 +2176,16 @@
         "study": 0,
         "cafe": 44,
         "gym": 1
+      },
+      "near": {
+        "convenience": 18,
+        "laundry": 2,
+        "clinic": 1,
+        "pharmacy": 3,
+        "grocery": 11,
+        "study": 0,
+        "cafe": 21,
+        "gym": 0
       }
     },
     {
@@ -1526,6 +2207,16 @@
         "study": 20,
         "cafe": 211,
         "gym": 33
+      },
+      "near": {
+        "convenience": 7,
+        "laundry": 3,
+        "clinic": 11,
+        "pharmacy": 4,
+        "grocery": 8,
+        "study": 3,
+        "cafe": 16,
+        "gym": 2
       }
     },
     {
@@ -1547,6 +2238,16 @@
         "study": 9,
         "cafe": 97,
         "gym": 20
+      },
+      "near": {
+        "convenience": 18,
+        "laundry": 13,
+        "clinic": 11,
+        "pharmacy": 11,
+        "grocery": 14,
+        "study": 1,
+        "cafe": 37,
+        "gym": 11
       }
     },
     {
@@ -1568,6 +2269,16 @@
         "study": 42,
         "cafe": 112,
         "gym": 38
+      },
+      "near": {
+        "convenience": 26,
+        "laundry": 15,
+        "clinic": 43,
+        "pharmacy": 22,
+        "grocery": 23,
+        "study": 27,
+        "cafe": 72,
+        "gym": 25
       }
     },
     {
@@ -1589,6 +2300,16 @@
         "study": 3,
         "cafe": 153,
         "gym": 19
+      },
+      "near": {
+        "convenience": 28,
+        "laundry": 11,
+        "clinic": 17,
+        "pharmacy": 7,
+        "grocery": 19,
+        "study": 1,
+        "cafe": 58,
+        "gym": 10
       }
     },
     {
@@ -1610,6 +2331,16 @@
         "study": 4,
         "cafe": 42,
         "gym": 3
+      },
+      "near": {
+        "convenience": 3,
+        "laundry": 1,
+        "clinic": 0,
+        "pharmacy": 5,
+        "grocery": 17,
+        "study": 0,
+        "cafe": 11,
+        "gym": 0
       }
     },
     {
@@ -1631,6 +2362,16 @@
         "study": 11,
         "cafe": 68,
         "gym": 6
+      },
+      "near": {
+        "convenience": 11,
+        "laundry": 8,
+        "clinic": 23,
+        "pharmacy": 21,
+        "grocery": 18,
+        "study": 9,
+        "cafe": 40,
+        "gym": 4
       }
     },
     {
@@ -1651,6 +2392,16 @@
         "grocery": 20,
         "study": 0,
         "cafe": 11,
+        "gym": 1
+      },
+      "near": {
+        "convenience": 4,
+        "laundry": 1,
+        "clinic": 0,
+        "pharmacy": 1,
+        "grocery": 10,
+        "study": 0,
+        "cafe": 5,
         "gym": 1
       }
     },
@@ -1673,6 +2424,16 @@
         "study": 12,
         "cafe": 67,
         "gym": 17
+      },
+      "near": {
+        "convenience": 12,
+        "laundry": 8,
+        "clinic": 10,
+        "pharmacy": 10,
+        "grocery": 15,
+        "study": 1,
+        "cafe": 18,
+        "gym": 1
       }
     },
     {
@@ -1694,6 +2455,16 @@
         "study": 4,
         "cafe": 43,
         "gym": 12
+      },
+      "near": {
+        "convenience": 15,
+        "laundry": 9,
+        "clinic": 16,
+        "pharmacy": 20,
+        "grocery": 17,
+        "study": 4,
+        "cafe": 41,
+        "gym": 11
       }
     },
     {
@@ -1715,6 +2486,16 @@
         "study": 4,
         "cafe": 46,
         "gym": 5
+      },
+      "near": {
+        "convenience": 6,
+        "laundry": 3,
+        "clinic": 0,
+        "pharmacy": 1,
+        "grocery": 9,
+        "study": 0,
+        "cafe": 8,
+        "gym": 1
       }
     },
     {
@@ -1736,6 +2517,16 @@
         "study": 4,
         "cafe": 49,
         "gym": 8
+      },
+      "near": {
+        "convenience": 17,
+        "laundry": 8,
+        "clinic": 7,
+        "pharmacy": 4,
+        "grocery": 22,
+        "study": 1,
+        "cafe": 24,
+        "gym": 1
       }
     },
     {
@@ -1757,6 +2548,16 @@
         "study": 12,
         "cafe": 104,
         "gym": 20
+      },
+      "near": {
+        "convenience": 27,
+        "laundry": 12,
+        "clinic": 34,
+        "pharmacy": 17,
+        "grocery": 17,
+        "study": 1,
+        "cafe": 55,
+        "gym": 11
       }
     },
     {
@@ -1778,6 +2579,16 @@
         "study": 15,
         "cafe": 74,
         "gym": 24
+      },
+      "near": {
+        "convenience": 15,
+        "laundry": 3,
+        "clinic": 14,
+        "pharmacy": 9,
+        "grocery": 13,
+        "study": 12,
+        "cafe": 28,
+        "gym": 9
       }
     },
     {
@@ -1798,6 +2609,16 @@
         "grocery": 15,
         "study": 0,
         "cafe": 18,
+        "gym": 0
+      },
+      "near": {
+        "convenience": 11,
+        "laundry": 9,
+        "clinic": 2,
+        "pharmacy": 5,
+        "grocery": 16,
+        "study": 0,
+        "cafe": 19,
         "gym": 0
       }
     },
@@ -1820,6 +2641,16 @@
         "study": 0,
         "cafe": 9,
         "gym": 0
+      },
+      "near": {
+        "convenience": 0,
+        "laundry": 0,
+        "clinic": 0,
+        "pharmacy": 1,
+        "grocery": 3,
+        "study": 0,
+        "cafe": 6,
+        "gym": 0
       }
     },
     {
@@ -1841,6 +2672,16 @@
         "study": 4,
         "cafe": 51,
         "gym": 9
+      },
+      "near": {
+        "convenience": 11,
+        "laundry": 12,
+        "clinic": 4,
+        "pharmacy": 8,
+        "grocery": 18,
+        "study": 1,
+        "cafe": 27,
+        "gym": 6
       }
     },
     {
@@ -1861,6 +2702,16 @@
         "grocery": 5,
         "study": 0,
         "cafe": 4,
+        "gym": 1
+      },
+      "near": {
+        "convenience": 4,
+        "laundry": 0,
+        "clinic": 0,
+        "pharmacy": 1,
+        "grocery": 1,
+        "study": 0,
+        "cafe": 3,
         "gym": 1
       }
     },
@@ -1883,6 +2734,16 @@
         "study": 0,
         "cafe": 6,
         "gym": 0
+      },
+      "near": {
+        "convenience": 1,
+        "laundry": 1,
+        "clinic": 0,
+        "pharmacy": 1,
+        "grocery": 5,
+        "study": 0,
+        "cafe": 2,
+        "gym": 0
       }
     },
     {
@@ -1904,6 +2765,16 @@
         "study": 10,
         "cafe": 96,
         "gym": 19
+      },
+      "near": {
+        "convenience": 19,
+        "laundry": 11,
+        "clinic": 6,
+        "pharmacy": 11,
+        "grocery": 28,
+        "study": 14,
+        "cafe": 90,
+        "gym": 14
       }
     },
     {
@@ -1924,6 +2795,16 @@
         "grocery": 41,
         "study": 1,
         "cafe": 42,
+        "gym": 4
+      },
+      "near": {
+        "convenience": 13,
+        "laundry": 19,
+        "clinic": 13,
+        "pharmacy": 20,
+        "grocery": 30,
+        "study": 1,
+        "cafe": 36,
         "gym": 4
       }
     },
@@ -1946,6 +2827,16 @@
         "study": 0,
         "cafe": 6,
         "gym": 0
+      },
+      "near": {
+        "convenience": 0,
+        "laundry": 0,
+        "clinic": 0,
+        "pharmacy": 0,
+        "grocery": 0,
+        "study": 0,
+        "cafe": 3,
+        "gym": 0
       }
     },
     {
@@ -1966,6 +2857,16 @@
         "grocery": 1,
         "study": 0,
         "cafe": 5,
+        "gym": 0
+      },
+      "near": {
+        "convenience": 0,
+        "laundry": 0,
+        "clinic": 0,
+        "pharmacy": 0,
+        "grocery": 1,
+        "study": 0,
+        "cafe": 4,
         "gym": 0
       }
     },
@@ -1988,6 +2889,16 @@
         "study": 29,
         "cafe": 180,
         "gym": 23
+      },
+      "near": {
+        "convenience": 28,
+        "laundry": 4,
+        "clinic": 9,
+        "pharmacy": 5,
+        "grocery": 30,
+        "study": 20,
+        "cafe": 135,
+        "gym": 19
       }
     },
     {
@@ -2009,6 +2920,16 @@
         "study": 0,
         "cafe": 26,
         "gym": 1
+      },
+      "near": {
+        "convenience": 9,
+        "laundry": 1,
+        "clinic": 4,
+        "pharmacy": 4,
+        "grocery": 14,
+        "study": 0,
+        "cafe": 35,
+        "gym": 1
       }
     },
     {
@@ -2027,6 +2948,16 @@
         "clinic": 0,
         "pharmacy": 0,
         "grocery": 5,
+        "study": 0,
+        "cafe": 3,
+        "gym": 0
+      },
+      "near": {
+        "convenience": 0,
+        "laundry": 5,
+        "clinic": 0,
+        "pharmacy": 0,
+        "grocery": 6,
         "study": 0,
         "cafe": 3,
         "gym": 0
@@ -2051,6 +2982,16 @@
         "study": 0,
         "cafe": 16,
         "gym": 0
+      },
+      "near": {
+        "convenience": 1,
+        "laundry": 0,
+        "clinic": 0,
+        "pharmacy": 0,
+        "grocery": 0,
+        "study": 0,
+        "cafe": 1,
+        "gym": 0
       }
     },
     {
@@ -2071,6 +3012,16 @@
         "grocery": 1,
         "study": 0,
         "cafe": 5,
+        "gym": 0
+      },
+      "near": {
+        "convenience": 3,
+        "laundry": 0,
+        "clinic": 0,
+        "pharmacy": 0,
+        "grocery": 1,
+        "study": 0,
+        "cafe": 0,
         "gym": 0
       }
     },
@@ -2093,6 +3044,16 @@
         "study": 0,
         "cafe": 13,
         "gym": 0
+      },
+      "near": {
+        "convenience": 3,
+        "laundry": 1,
+        "clinic": 0,
+        "pharmacy": 0,
+        "grocery": 7,
+        "study": 0,
+        "cafe": 7,
+        "gym": 0
       }
     },
     {
@@ -2113,6 +3074,16 @@
         "grocery": 34,
         "study": 0,
         "cafe": 28,
+        "gym": 0
+      },
+      "near": {
+        "convenience": 0,
+        "laundry": 0,
+        "clinic": 1,
+        "pharmacy": 1,
+        "grocery": 6,
+        "study": 0,
+        "cafe": 9,
         "gym": 0
       }
     },
@@ -2135,6 +3106,16 @@
         "study": 0,
         "cafe": 40,
         "gym": 0
+      },
+      "near": {
+        "convenience": 4,
+        "laundry": 0,
+        "clinic": 0,
+        "pharmacy": 0,
+        "grocery": 4,
+        "study": 0,
+        "cafe": 10,
+        "gym": 0
       }
     },
     {
@@ -2155,6 +3136,16 @@
         "grocery": 4,
         "study": 0,
         "cafe": 6,
+        "gym": 0
+      },
+      "near": {
+        "convenience": 0,
+        "laundry": 0,
+        "clinic": 0,
+        "pharmacy": 0,
+        "grocery": 1,
+        "study": 0,
+        "cafe": 5,
         "gym": 0
       }
     },
@@ -2177,6 +3168,16 @@
         "study": 0,
         "cafe": 3,
         "gym": 0
+      },
+      "near": {
+        "convenience": 1,
+        "laundry": 0,
+        "clinic": 0,
+        "pharmacy": 0,
+        "grocery": 1,
+        "study": 0,
+        "cafe": 2,
+        "gym": 0
       }
     },
     {
@@ -2198,6 +3199,16 @@
         "study": 31,
         "cafe": 193,
         "gym": 41
+      },
+      "near": {
+        "convenience": 12,
+        "laundry": 4,
+        "clinic": 7,
+        "pharmacy": 4,
+        "grocery": 13,
+        "study": 2,
+        "cafe": 25,
+        "gym": 8
       }
     },
     {
@@ -2218,6 +3229,16 @@
         "grocery": 3,
         "study": 0,
         "cafe": 4,
+        "gym": 0
+      },
+      "near": {
+        "convenience": 0,
+        "laundry": 0,
+        "clinic": 0,
+        "pharmacy": 0,
+        "grocery": 1,
+        "study": 0,
+        "cafe": 0,
         "gym": 0
       }
     },
@@ -2240,6 +3261,16 @@
         "study": 0,
         "cafe": 11,
         "gym": 0
+      },
+      "near": {
+        "convenience": 6,
+        "laundry": 1,
+        "clinic": 0,
+        "pharmacy": 0,
+        "grocery": 3,
+        "study": 0,
+        "cafe": 9,
+        "gym": 0
       }
     },
     {
@@ -2260,6 +3291,16 @@
         "grocery": 3,
         "study": 0,
         "cafe": 5,
+        "gym": 0
+      },
+      "near": {
+        "convenience": 0,
+        "laundry": 0,
+        "clinic": 0,
+        "pharmacy": 0,
+        "grocery": 1,
+        "study": 0,
+        "cafe": 1,
         "gym": 0
       }
     },
@@ -2282,6 +3323,16 @@
         "study": 0,
         "cafe": 5,
         "gym": 0
+      },
+      "near": {
+        "convenience": 2,
+        "laundry": 0,
+        "clinic": 0,
+        "pharmacy": 0,
+        "grocery": 0,
+        "study": 0,
+        "cafe": 3,
+        "gym": 0
       }
     },
     {
@@ -2302,6 +3353,16 @@
         "grocery": 2,
         "study": 0,
         "cafe": 2,
+        "gym": 0
+      },
+      "near": {
+        "convenience": 1,
+        "laundry": 0,
+        "clinic": 0,
+        "pharmacy": 0,
+        "grocery": 1,
+        "study": 0,
+        "cafe": 0,
         "gym": 0
       }
     },
@@ -2324,6 +3385,16 @@
         "study": 0,
         "cafe": 11,
         "gym": 0
+      },
+      "near": {
+        "convenience": 0,
+        "laundry": 0,
+        "clinic": 0,
+        "pharmacy": 0,
+        "grocery": 2,
+        "study": 0,
+        "cafe": 0,
+        "gym": 0
       }
     },
     {
@@ -2345,6 +3416,16 @@
         "study": 3,
         "cafe": 30,
         "gym": 8
+      },
+      "near": {
+        "convenience": 21,
+        "laundry": 7,
+        "clinic": 3,
+        "pharmacy": 3,
+        "grocery": 15,
+        "study": 3,
+        "cafe": 26,
+        "gym": 5
       }
     },
     {
@@ -2365,6 +3446,16 @@
         "grocery": 0,
         "study": 0,
         "cafe": 4,
+        "gym": 0
+      },
+      "near": {
+        "convenience": 4,
+        "laundry": 0,
+        "clinic": 0,
+        "pharmacy": 0,
+        "grocery": 0,
+        "study": 0,
+        "cafe": 2,
         "gym": 0
       }
     },
@@ -2387,6 +3478,16 @@
         "study": 0,
         "cafe": 10,
         "gym": 1
+      },
+      "near": {
+        "convenience": 4,
+        "laundry": 4,
+        "clinic": 2,
+        "pharmacy": 1,
+        "grocery": 8,
+        "study": 0,
+        "cafe": 9,
+        "gym": 1
       }
     },
     {
@@ -2407,6 +3508,16 @@
         "grocery": 0,
         "study": 0,
         "cafe": 12,
+        "gym": 0
+      },
+      "near": {
+        "convenience": 5,
+        "laundry": 0,
+        "clinic": 0,
+        "pharmacy": 0,
+        "grocery": 0,
+        "study": 0,
+        "cafe": 3,
         "gym": 0
       }
     },
@@ -2429,6 +3540,16 @@
         "study": 0,
         "cafe": 8,
         "gym": 0
+      },
+      "near": {
+        "convenience": 8,
+        "laundry": 1,
+        "clinic": 0,
+        "pharmacy": 0,
+        "grocery": 11,
+        "study": 0,
+        "cafe": 13,
+        "gym": 0
       }
     },
     {
@@ -2450,6 +3571,16 @@
         "study": 15,
         "cafe": 120,
         "gym": 15
+      },
+      "near": {
+        "convenience": 13,
+        "laundry": 1,
+        "clinic": 5,
+        "pharmacy": 7,
+        "grocery": 9,
+        "study": 3,
+        "cafe": 41,
+        "gym": 6
       }
     },
     {
@@ -2471,6 +3602,16 @@
         "study": 22,
         "cafe": 281,
         "gym": 57
+      },
+      "near": {
+        "convenience": 29,
+        "laundry": 9,
+        "clinic": 50,
+        "pharmacy": 25,
+        "grocery": 24,
+        "study": 3,
+        "cafe": 57,
+        "gym": 10
       }
     },
     {
@@ -2492,6 +3633,16 @@
         "study": 14,
         "cafe": 199,
         "gym": 27
+      },
+      "near": {
+        "convenience": 26,
+        "laundry": 16,
+        "clinic": 22,
+        "pharmacy": 21,
+        "grocery": 26,
+        "study": 9,
+        "cafe": 74,
+        "gym": 12
       }
     },
     {
@@ -2513,6 +3664,16 @@
         "study": 8,
         "cafe": 98,
         "gym": 28
+      },
+      "near": {
+        "convenience": 20,
+        "laundry": 2,
+        "clinic": 18,
+        "pharmacy": 13,
+        "grocery": 21,
+        "study": 8,
+        "cafe": 70,
+        "gym": 17
       }
     },
     {
@@ -2534,6 +3695,16 @@
         "study": 3,
         "cafe": 66,
         "gym": 3
+      },
+      "near": {
+        "convenience": 16,
+        "laundry": 7,
+        "clinic": 4,
+        "pharmacy": 8,
+        "grocery": 19,
+        "study": 2,
+        "cafe": 41,
+        "gym": 2
       }
     },
     {
@@ -2555,6 +3726,16 @@
         "study": 0,
         "cafe": 89,
         "gym": 10
+      },
+      "near": {
+        "convenience": 26,
+        "laundry": 6,
+        "clinic": 5,
+        "pharmacy": 8,
+        "grocery": 27,
+        "study": 0,
+        "cafe": 73,
+        "gym": 5
       }
     },
     {
@@ -2576,6 +3757,16 @@
         "study": 5,
         "cafe": 36,
         "gym": 9
+      },
+      "near": {
+        "convenience": 27,
+        "laundry": 10,
+        "clinic": 34,
+        "pharmacy": 23,
+        "grocery": 19,
+        "study": 4,
+        "cafe": 53,
+        "gym": 11
       }
     },
     {
@@ -2596,6 +3787,16 @@
         "grocery": 41,
         "study": 0,
         "cafe": 54,
+        "gym": 1
+      },
+      "near": {
+        "convenience": 10,
+        "laundry": 6,
+        "clinic": 2,
+        "pharmacy": 5,
+        "grocery": 22,
+        "study": 0,
+        "cafe": 26,
         "gym": 1
       }
     },
@@ -2618,6 +3819,16 @@
         "study": 6,
         "cafe": 96,
         "gym": 9
+      },
+      "near": {
+        "convenience": 33,
+        "laundry": 11,
+        "clinic": 22,
+        "pharmacy": 16,
+        "grocery": 35,
+        "study": 6,
+        "cafe": 73,
+        "gym": 9
       }
     },
     {
@@ -2639,6 +3850,16 @@
         "study": 1,
         "cafe": 52,
         "gym": 6
+      },
+      "near": {
+        "convenience": 14,
+        "laundry": 5,
+        "clinic": 3,
+        "pharmacy": 8,
+        "grocery": 35,
+        "study": 0,
+        "cafe": 43,
+        "gym": 2
       }
     },
     {
@@ -2660,6 +3881,16 @@
         "study": 3,
         "cafe": 47,
         "gym": 8
+      },
+      "near": {
+        "convenience": 20,
+        "laundry": 11,
+        "clinic": 5,
+        "pharmacy": 9,
+        "grocery": 26,
+        "study": 2,
+        "cafe": 32,
+        "gym": 5
       }
     },
     {
@@ -2681,6 +3912,16 @@
         "study": 0,
         "cafe": 16,
         "gym": 1
+      },
+      "near": {
+        "convenience": 10,
+        "laundry": 3,
+        "clinic": 3,
+        "pharmacy": 7,
+        "grocery": 30,
+        "study": 0,
+        "cafe": 37,
+        "gym": 6
       }
     },
     {
@@ -2702,6 +3943,16 @@
         "study": 3,
         "cafe": 21,
         "gym": 3
+      },
+      "near": {
+        "convenience": 11,
+        "laundry": 7,
+        "clinic": 3,
+        "pharmacy": 6,
+        "grocery": 11,
+        "study": 2,
+        "cafe": 15,
+        "gym": 2
       }
     },
     {
@@ -2723,6 +3974,16 @@
         "study": 6,
         "cafe": 72,
         "gym": 16
+      },
+      "near": {
+        "convenience": 20,
+        "laundry": 7,
+        "clinic": 12,
+        "pharmacy": 10,
+        "grocery": 18,
+        "study": 3,
+        "cafe": 37,
+        "gym": 6
       }
     },
     {
@@ -2744,6 +4005,16 @@
         "study": 3,
         "cafe": 24,
         "gym": 7
+      },
+      "near": {
+        "convenience": 6,
+        "laundry": 5,
+        "clinic": 3,
+        "pharmacy": 6,
+        "grocery": 16,
+        "study": 2,
+        "cafe": 14,
+        "gym": 6
       }
     },
     {
@@ -2765,6 +4036,16 @@
         "study": 6,
         "cafe": 175,
         "gym": 12
+      },
+      "near": {
+        "convenience": 16,
+        "laundry": 11,
+        "clinic": 15,
+        "pharmacy": 15,
+        "grocery": 15,
+        "study": 1,
+        "cafe": 42,
+        "gym": 3
       }
     },
     {
@@ -2786,6 +4067,16 @@
         "study": 4,
         "cafe": 120,
         "gym": 11
+      },
+      "near": {
+        "convenience": 9,
+        "laundry": 5,
+        "clinic": 14,
+        "pharmacy": 6,
+        "grocery": 13,
+        "study": 2,
+        "cafe": 35,
+        "gym": 5
       }
     },
     {
@@ -2806,6 +4097,16 @@
         "grocery": 33,
         "study": 0,
         "cafe": 54,
+        "gym": 0
+      },
+      "near": {
+        "convenience": 1,
+        "laundry": 0,
+        "clinic": 0,
+        "pharmacy": 0,
+        "grocery": 1,
+        "study": 0,
+        "cafe": 1,
         "gym": 0
       }
     },
@@ -2828,6 +4129,16 @@
         "study": 23,
         "cafe": 128,
         "gym": 25
+      },
+      "near": {
+        "convenience": 18,
+        "laundry": 7,
+        "clinic": 19,
+        "pharmacy": 13,
+        "grocery": 17,
+        "study": 13,
+        "cafe": 46,
+        "gym": 15
       }
     },
     {
@@ -2848,6 +4159,16 @@
         "grocery": 20,
         "study": 0,
         "cafe": 10,
+        "gym": 0
+      },
+      "near": {
+        "convenience": 0,
+        "laundry": 0,
+        "clinic": 0,
+        "pharmacy": 0,
+        "grocery": 1,
+        "study": 0,
+        "cafe": 0,
         "gym": 0
       }
     }
