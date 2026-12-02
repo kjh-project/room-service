@@ -1,0 +1,2860 @@
+{
+  "rule": "동네 = 법정동(\"○가\"는 합침), 중심점 = 그 동네 가게 좌표의 중앙값",
+  "amenityLabels": {
+    "convenience": "편의점",
+    "laundry": "빨래방·세탁소",
+    "clinic": "병원·의원",
+    "pharmacy": "약국",
+    "grocery": "마트·슈퍼",
+    "study": "스터디카페·독서실",
+    "cafe": "카페",
+    "gym": "헬스장"
+  },
+  "amenityRule": [
+    "편의점: 상가정보 업종 소분류 이름에 /편의점/",
+    "빨래방·세탁소: 상가정보 업종 소분류 이름에 /빨래|세탁/",
+    "병원·의원: 상가정보 업종 소분류 이름에 /의원|병원/ (제외 /동물|한방|한의|요양/)",
+    "약국: 상가정보 업종 소분류 이름에 /약국/",
+    "마트·슈퍼: 상가정보 업종 소분류 이름에 /슈퍼|마트/",
+    "스터디카페·독서실: 상가정보 업종 소분류 이름에 /독서실|스터디/",
+    "카페: 상가정보 업종 소분류 이름에 /카페|커피/",
+    "헬스장: 상가정보 업종 소분류 이름에 /헬스|체력\\s*단련|피트니스/"
+  ],
+  "source": "소상공인시장진흥공단_상가(상권)정보_부산_202609.csv",
+  "dongs": [
+    {
+      "lawd": "26110",
+      "gu": "중구",
+      "dong": "광복동",
+      "parts": [
+        "광복동1가",
+        "광복동2가",
+        "광복동3가"
+      ],
+      "lat": 35.098948,
+      "lng": 129.033261,
+      "stores": 306,
+      "amenities": {
+        "convenience": 3,
+        "laundry": 0,
+        "clinic": 9,
+        "pharmacy": 5,
+        "grocery": 3,
+        "study": 0,
+        "cafe": 13,
+        "gym": 1
+      }
+    },
+    {
+      "lawd": "26110",
+      "gu": "중구",
+      "dong": "남포동",
+      "parts": [
+        "남포동1가",
+        "남포동2가",
+        "남포동3가",
+        "남포동4가",
+        "남포동5가",
+        "남포동6가"
+      ],
+      "lat": 35.097813,
+      "lng": 129.030056,
+      "stores": 1161,
+      "amenities": {
+        "convenience": 17,
+        "laundry": 0,
+        "clinic": 25,
+        "pharmacy": 16,
+        "grocery": 27,
+        "study": 0,
+        "cafe": 55,
+        "gym": 1
+      }
+    },
+    {
+      "lawd": "26110",
+      "gu": "중구",
+      "dong": "대창동",
+      "parts": [
+        "대창동1가",
+        "대창동2가"
+      ],
+      "lat": 35.109456,
+      "lng": 129.036798,
+      "stores": 105,
+      "amenities": {
+        "convenience": 2,
+        "laundry": 0,
+        "clinic": 0,
+        "pharmacy": 0,
+        "grocery": 0,
+        "study": 0,
+        "cafe": 3,
+        "gym": 0
+      }
+    },
+    {
+      "lawd": "26110",
+      "gu": "중구",
+      "dong": "대청동",
+      "parts": [
+        "대청동1가",
+        "대청동2가",
+        "대청동3가",
+        "대청동4가"
+      ],
+      "lat": 35.103054,
+      "lng": 129.030852,
+      "stores": 365,
+      "amenities": {
+        "convenience": 5,
+        "laundry": 1,
+        "clinic": 6,
+        "pharmacy": 8,
+        "grocery": 14,
+        "study": 0,
+        "cafe": 20,
+        "gym": 4
+      }
+    },
+    {
+      "lawd": "26110",
+      "gu": "중구",
+      "dong": "동광동",
+      "parts": [
+        "동광동1가",
+        "동광동2가",
+        "동광동3가",
+        "동광동4가",
+        "동광동5가"
+      ],
+      "lat": 35.102248,
+      "lng": 129.034545,
+      "stores": 365,
+      "amenities": {
+        "convenience": 5,
+        "laundry": 4,
+        "clinic": 0,
+        "pharmacy": 7,
+        "grocery": 6,
+        "study": 0,
+        "cafe": 24,
+        "gym": 1
+      }
+    },
+    {
+      "lawd": "26110",
+      "gu": "중구",
+      "dong": "보수동",
+      "parts": [
+        "보수동1가",
+        "보수동2가",
+        "보수동3가"
+      ],
+      "lat": 35.104238,
+      "lng": 129.024238,
+      "stores": 396,
+      "amenities": {
+        "convenience": 7,
+        "laundry": 7,
+        "clinic": 3,
+        "pharmacy": 5,
+        "grocery": 15,
+        "study": 1,
+        "cafe": 22,
+        "gym": 1
+      }
+    },
+    {
+      "lawd": "26110",
+      "gu": "중구",
+      "dong": "부평동",
+      "parts": [
+        "부평동1가",
+        "부평동2가",
+        "부평동3가",
+        "부평동4가"
+      ],
+      "lat": 35.101291,
+      "lng": 129.026255,
+      "stores": 1524,
+      "amenities": {
+        "convenience": 18,
+        "laundry": 4,
+        "clinic": 3,
+        "pharmacy": 4,
+        "grocery": 60,
+        "study": 0,
+        "cafe": 39,
+        "gym": 3
+      }
+    },
+    {
+      "lawd": "26110",
+      "gu": "중구",
+      "dong": "신창동",
+      "parts": [
+        "신창동1가",
+        "신창동2가",
+        "신창동3가",
+        "신창동4가"
+      ],
+      "lat": 35.101403,
+      "lng": 129.029365,
+      "stores": 869,
+      "amenities": {
+        "convenience": 1,
+        "laundry": 1,
+        "clinic": 1,
+        "pharmacy": 0,
+        "grocery": 11,
+        "study": 0,
+        "cafe": 20,
+        "gym": 0
+      }
+    },
+    {
+      "lawd": "26110",
+      "gu": "중구",
+      "dong": "영주동",
+      "parts": [
+        "영주동"
+      ],
+      "lat": 35.111875,
+      "lng": 129.034993,
+      "stores": 300,
+      "amenities": {
+        "convenience": 8,
+        "laundry": 5,
+        "clinic": 1,
+        "pharmacy": 3,
+        "grocery": 14,
+        "study": 0,
+        "cafe": 8,
+        "gym": 1
+      }
+    },
+    {
+      "lawd": "26110",
+      "gu": "중구",
+      "dong": "중앙동",
+      "parts": [
+        "중앙동1가",
+        "중앙동2가",
+        "중앙동3가",
+        "중앙동4가",
+        "중앙동5가",
+        "중앙동6가",
+        "중앙동7가"
+      ],
+      "lat": 35.10336,
+      "lng": 129.036707,
+      "stores": 1646,
+      "amenities": {
+        "convenience": 25,
+        "laundry": 9,
+        "clinic": 1,
+        "pharmacy": 5,
+        "grocery": 23,
+        "study": 0,
+        "cafe": 110,
+        "gym": 6
+      }
+    },
+    {
+      "lawd": "26110",
+      "gu": "중구",
+      "dong": "창선동",
+      "parts": [
+        "창선동1가",
+        "창선동2가"
+      ],
+      "lat": 35.099631,
+      "lng": 129.029335,
+      "stores": 349,
+      "amenities": {
+        "convenience": 0,
+        "laundry": 0,
+        "clinic": 0,
+        "pharmacy": 3,
+        "grocery": 6,
+        "study": 0,
+        "cafe": 17,
+        "gym": 1
+      }
+    },
+    {
+      "lawd": "26140",
+      "gu": "서구",
+      "dong": "남부민동",
+      "parts": [
+        "남부민동"
+      ],
+      "lat": 35.087028,
+      "lng": 129.023496,
+      "stores": 341,
+      "amenities": {
+        "convenience": 5,
+        "laundry": 2,
+        "clinic": 1,
+        "pharmacy": 6,
+        "grocery": 26,
+        "study": 0,
+        "cafe": 13,
+        "gym": 0
+      }
+    },
+    {
+      "lawd": "26140",
+      "gu": "서구",
+      "dong": "동대신동",
+      "parts": [
+        "동대신동1가",
+        "동대신동2가",
+        "동대신동3가"
+      ],
+      "lat": 35.112726,
+      "lng": 129.018935,
+      "stores": 773,
+      "amenities": {
+        "convenience": 15,
+        "laundry": 10,
+        "clinic": 3,
+        "pharmacy": 11,
+        "grocery": 22,
+        "study": 5,
+        "cafe": 38,
+        "gym": 4
+      }
+    },
+    {
+      "lawd": "26140",
+      "gu": "서구",
+      "dong": "부민동",
+      "parts": [
+        "부민동1가",
+        "부민동2가",
+        "부민동3가"
+      ],
+      "lat": 35.103486,
+      "lng": 129.02025,
+      "stores": 251,
+      "amenities": {
+        "convenience": 3,
+        "laundry": 2,
+        "clinic": 1,
+        "pharmacy": 3,
+        "grocery": 6,
+        "study": 4,
+        "cafe": 24,
+        "gym": 3
+      }
+    },
+    {
+      "lawd": "26140",
+      "gu": "서구",
+      "dong": "부용동",
+      "parts": [
+        "부용동1가",
+        "부용동2가"
+      ],
+      "lat": 35.106497,
+      "lng": 129.020289,
+      "stores": 109,
+      "amenities": {
+        "convenience": 5,
+        "laundry": 1,
+        "clinic": 1,
+        "pharmacy": 1,
+        "grocery": 2,
+        "study": 1,
+        "cafe": 10,
+        "gym": 0
+      }
+    },
+    {
+      "lawd": "26140",
+      "gu": "서구",
+      "dong": "서대신동",
+      "parts": [
+        "서대신동1가",
+        "서대신동2가",
+        "서대신동3가"
+      ],
+      "lat": 35.111494,
+      "lng": 129.01444,
+      "stores": 867,
+      "amenities": {
+        "convenience": 16,
+        "laundry": 8,
+        "clinic": 8,
+        "pharmacy": 28,
+        "grocery": 22,
+        "study": 8,
+        "cafe": 59,
+        "gym": 4
+      }
+    },
+    {
+      "lawd": "26140",
+      "gu": "서구",
+      "dong": "아미동",
+      "parts": [
+        "아미동1가",
+        "아미동2가"
+      ],
+      "lat": 35.100078,
+      "lng": 129.017537,
+      "stores": 214,
+      "amenities": {
+        "convenience": 4,
+        "laundry": 6,
+        "clinic": 2,
+        "pharmacy": 19,
+        "grocery": 13,
+        "study": 0,
+        "cafe": 20,
+        "gym": 0
+      }
+    },
+    {
+      "lawd": "26140",
+      "gu": "서구",
+      "dong": "암남동",
+      "parts": [
+        "암남동"
+      ],
+      "lat": 35.076753,
+      "lng": 129.016589,
+      "stores": 560,
+      "amenities": {
+        "convenience": 18,
+        "laundry": 3,
+        "clinic": 2,
+        "pharmacy": 8,
+        "grocery": 14,
+        "study": 2,
+        "cafe": 44,
+        "gym": 4
+      }
+    },
+    {
+      "lawd": "26140",
+      "gu": "서구",
+      "dong": "초장동",
+      "parts": [
+        "초장동"
+      ],
+      "lat": 35.096575,
+      "lng": 129.019688,
+      "stores": 74,
+      "amenities": {
+        "convenience": 1,
+        "laundry": 4,
+        "clinic": 0,
+        "pharmacy": 0,
+        "grocery": 6,
+        "study": 0,
+        "cafe": 3,
+        "gym": 0
+      }
+    },
+    {
+      "lawd": "26140",
+      "gu": "서구",
+      "dong": "충무동",
+      "parts": [
+        "충무동1가",
+        "충무동2가",
+        "충무동3가"
+      ],
+      "lat": 35.09558,
+      "lng": 129.024098,
+      "stores": 473,
+      "amenities": {
+        "convenience": 6,
+        "laundry": 3,
+        "clinic": 14,
+        "pharmacy": 13,
+        "grocery": 17,
+        "study": 0,
+        "cafe": 19,
+        "gym": 1
+      }
+    },
+    {
+      "lawd": "26140",
+      "gu": "서구",
+      "dong": "토성동",
+      "parts": [
+        "토성동1가",
+        "토성동2가",
+        "토성동3가",
+        "토성동4가",
+        "토성동5가"
+      ],
+      "lat": 35.098317,
+      "lng": 129.022312,
+      "stores": 254,
+      "amenities": {
+        "convenience": 8,
+        "laundry": 5,
+        "clinic": 1,
+        "pharmacy": 5,
+        "grocery": 7,
+        "study": 2,
+        "cafe": 13,
+        "gym": 2
+      }
+    },
+    {
+      "lawd": "26170",
+      "gu": "동구",
+      "dong": "범일동",
+      "parts": [
+        "범일동"
+      ],
+      "lat": 35.138281,
+      "lng": 129.05884,
+      "stores": 2876,
+      "amenities": {
+        "convenience": 26,
+        "laundry": 8,
+        "clinic": 13,
+        "pharmacy": 19,
+        "grocery": 47,
+        "study": 2,
+        "cafe": 61,
+        "gym": 7
+      }
+    },
+    {
+      "lawd": "26170",
+      "gu": "동구",
+      "dong": "수정동",
+      "parts": [
+        "수정동"
+      ],
+      "lat": 35.129244,
+      "lng": 129.045871,
+      "stores": 1057,
+      "amenities": {
+        "convenience": 15,
+        "laundry": 5,
+        "clinic": 9,
+        "pharmacy": 16,
+        "grocery": 28,
+        "study": 3,
+        "cafe": 43,
+        "gym": 4
+      }
+    },
+    {
+      "lawd": "26170",
+      "gu": "동구",
+      "dong": "좌천동",
+      "parts": [
+        "좌천동"
+      ],
+      "lat": 35.133141,
+      "lng": 129.051844,
+      "stores": 355,
+      "amenities": {
+        "convenience": 6,
+        "laundry": 2,
+        "clinic": 1,
+        "pharmacy": 12,
+        "grocery": 21,
+        "study": 0,
+        "cafe": 10,
+        "gym": 0
+      }
+    },
+    {
+      "lawd": "26170",
+      "gu": "동구",
+      "dong": "초량동",
+      "parts": [
+        "초량동"
+      ],
+      "lat": 35.118329,
+      "lng": 129.039964,
+      "stores": 2601,
+      "amenities": {
+        "convenience": 57,
+        "laundry": 22,
+        "clinic": 12,
+        "pharmacy": 21,
+        "grocery": 59,
+        "study": 5,
+        "cafe": 112,
+        "gym": 12
+      }
+    },
+    {
+      "lawd": "26200",
+      "gu": "영도구",
+      "dong": "남항동",
+      "parts": [
+        "남항동1가",
+        "남항동2가",
+        "남항동3가"
+      ],
+      "lat": 35.089553,
+      "lng": 129.039264,
+      "stores": 465,
+      "amenities": {
+        "convenience": 8,
+        "laundry": 2,
+        "clinic": 1,
+        "pharmacy": 3,
+        "grocery": 15,
+        "study": 1,
+        "cafe": 16,
+        "gym": 3
+      }
+    },
+    {
+      "lawd": "26200",
+      "gu": "영도구",
+      "dong": "대교동",
+      "parts": [
+        "대교동1가",
+        "대교동2가"
+      ],
+      "lat": 35.092418,
+      "lng": 129.039656,
+      "stores": 473,
+      "amenities": {
+        "convenience": 6,
+        "laundry": 3,
+        "clinic": 10,
+        "pharmacy": 10,
+        "grocery": 8,
+        "study": 0,
+        "cafe": 34,
+        "gym": 0
+      }
+    },
+    {
+      "lawd": "26200",
+      "gu": "영도구",
+      "dong": "대평동",
+      "parts": [
+        "대평동1가",
+        "대평동2가"
+      ],
+      "lat": 35.091242,
+      "lng": 129.034555,
+      "stores": 70,
+      "amenities": {
+        "convenience": 2,
+        "laundry": 3,
+        "clinic": 0,
+        "pharmacy": 0,
+        "grocery": 4,
+        "study": 0,
+        "cafe": 6,
+        "gym": 0
+      }
+    },
+    {
+      "lawd": "26200",
+      "gu": "영도구",
+      "dong": "동삼동",
+      "parts": [
+        "동삼동"
+      ],
+      "lat": 35.076086,
+      "lng": 129.070924,
+      "stores": 1117,
+      "amenities": {
+        "convenience": 35,
+        "laundry": 16,
+        "clinic": 6,
+        "pharmacy": 12,
+        "grocery": 44,
+        "study": 8,
+        "cafe": 67,
+        "gym": 9
+      }
+    },
+    {
+      "lawd": "26200",
+      "gu": "영도구",
+      "dong": "봉래동",
+      "parts": [
+        "봉래동1가",
+        "봉래동2가",
+        "봉래동3가",
+        "봉래동4가",
+        "봉래동5가"
+      ],
+      "lat": 35.093246,
+      "lng": 129.043834,
+      "stores": 508,
+      "amenities": {
+        "convenience": 9,
+        "laundry": 7,
+        "clinic": 9,
+        "pharmacy": 7,
+        "grocery": 18,
+        "study": 1,
+        "cafe": 25,
+        "gym": 1
+      }
+    },
+    {
+      "lawd": "26200",
+      "gu": "영도구",
+      "dong": "신선동",
+      "parts": [
+        "신선동1가",
+        "신선동2가",
+        "신선동3가"
+      ],
+      "lat": 35.086532,
+      "lng": 129.04624,
+      "stores": 145,
+      "amenities": {
+        "convenience": 0,
+        "laundry": 1,
+        "clinic": 0,
+        "pharmacy": 3,
+        "grocery": 18,
+        "study": 0,
+        "cafe": 2,
+        "gym": 0
+      }
+    },
+    {
+      "lawd": "26200",
+      "gu": "영도구",
+      "dong": "영선동",
+      "parts": [
+        "영선동1가",
+        "영선동2가",
+        "영선동3가",
+        "영선동4가"
+      ],
+      "lat": 35.087863,
+      "lng": 129.042431,
+      "stores": 646,
+      "amenities": {
+        "convenience": 8,
+        "laundry": 6,
+        "clinic": 3,
+        "pharmacy": 10,
+        "grocery": 23,
+        "study": 1,
+        "cafe": 43,
+        "gym": 2
+      }
+    },
+    {
+      "lawd": "26200",
+      "gu": "영도구",
+      "dong": "청학동",
+      "parts": [
+        "청학동"
+      ],
+      "lat": 35.093262,
+      "lng": 129.06202,
+      "stores": 611,
+      "amenities": {
+        "convenience": 21,
+        "laundry": 9,
+        "clinic": 1,
+        "pharmacy": 9,
+        "grocery": 30,
+        "study": 2,
+        "cafe": 31,
+        "gym": 1
+      }
+    },
+    {
+      "lawd": "26230",
+      "gu": "부산진구",
+      "dong": "가야동",
+      "parts": [
+        "가야동"
+      ],
+      "lat": 35.151856,
+      "lng": 129.033925,
+      "stores": 1179,
+      "amenities": {
+        "convenience": 37,
+        "laundry": 11,
+        "clinic": 8,
+        "pharmacy": 10,
+        "grocery": 41,
+        "study": 5,
+        "cafe": 51,
+        "gym": 5
+      }
+    },
+    {
+      "lawd": "26230",
+      "gu": "부산진구",
+      "dong": "개금동",
+      "parts": [
+        "개금동"
+      ],
+      "lat": 35.152281,
+      "lng": 129.022347,
+      "stores": 1546,
+      "amenities": {
+        "convenience": 43,
+        "laundry": 23,
+        "clinic": 18,
+        "pharmacy": 30,
+        "grocery": 44,
+        "study": 10,
+        "cafe": 71,
+        "gym": 10
+      }
+    },
+    {
+      "lawd": "26230",
+      "gu": "부산진구",
+      "dong": "당감동",
+      "parts": [
+        "당감동"
+      ],
+      "lat": 35.165234,
+      "lng": 129.038852,
+      "stores": 1478,
+      "amenities": {
+        "convenience": 31,
+        "laundry": 17,
+        "clinic": 25,
+        "pharmacy": 18,
+        "grocery": 48,
+        "study": 4,
+        "cafe": 50,
+        "gym": 12
+      }
+    },
+    {
+      "lawd": "26230",
+      "gu": "부산진구",
+      "dong": "범전동",
+      "parts": [
+        "범전동"
+      ],
+      "lat": 35.165386,
+      "lng": 129.062934,
+      "stores": 158,
+      "amenities": {
+        "convenience": 6,
+        "laundry": 2,
+        "clinic": 0,
+        "pharmacy": 1,
+        "grocery": 2,
+        "study": 0,
+        "cafe": 10,
+        "gym": 0
+      }
+    },
+    {
+      "lawd": "26230",
+      "gu": "부산진구",
+      "dong": "범천동",
+      "parts": [
+        "범천동"
+      ],
+      "lat": 35.144115,
+      "lng": 129.059687,
+      "stores": 1904,
+      "amenities": {
+        "convenience": 37,
+        "laundry": 10,
+        "clinic": 19,
+        "pharmacy": 20,
+        "grocery": 49,
+        "study": 0,
+        "cafe": 68,
+        "gym": 10
+      }
+    },
+    {
+      "lawd": "26230",
+      "gu": "부산진구",
+      "dong": "부암동",
+      "parts": [
+        "부암동"
+      ],
+      "lat": 35.167161,
+      "lng": 129.04232,
+      "stores": 862,
+      "amenities": {
+        "convenience": 23,
+        "laundry": 12,
+        "clinic": 2,
+        "pharmacy": 10,
+        "grocery": 30,
+        "study": 6,
+        "cafe": 35,
+        "gym": 10
+      }
+    },
+    {
+      "lawd": "26230",
+      "gu": "부산진구",
+      "dong": "부전동",
+      "parts": [
+        "부전동"
+      ],
+      "lat": 35.156797,
+      "lng": 129.058617,
+      "stores": 6775,
+      "amenities": {
+        "convenience": 86,
+        "laundry": 13,
+        "clinic": 254,
+        "pharmacy": 67,
+        "grocery": 70,
+        "study": 13,
+        "cafe": 239,
+        "gym": 26
+      }
+    },
+    {
+      "lawd": "26230",
+      "gu": "부산진구",
+      "dong": "양정동",
+      "parts": [
+        "양정동"
+      ],
+      "lat": 35.173504,
+      "lng": 129.070635,
+      "stores": 1927,
+      "amenities": {
+        "convenience": 46,
+        "laundry": 20,
+        "clinic": 26,
+        "pharmacy": 26,
+        "grocery": 40,
+        "study": 7,
+        "cafe": 98,
+        "gym": 17
+      }
+    },
+    {
+      "lawd": "26230",
+      "gu": "부산진구",
+      "dong": "연지동",
+      "parts": [
+        "연지동"
+      ],
+      "lat": 35.171875,
+      "lng": 129.052373,
+      "stores": 560,
+      "amenities": {
+        "convenience": 7,
+        "laundry": 8,
+        "clinic": 2,
+        "pharmacy": 7,
+        "grocery": 14,
+        "study": 2,
+        "cafe": 24,
+        "gym": 4
+      }
+    },
+    {
+      "lawd": "26230",
+      "gu": "부산진구",
+      "dong": "전포동",
+      "parts": [
+        "전포동"
+      ],
+      "lat": 35.15661,
+      "lng": 129.065787,
+      "stores": 3425,
+      "amenities": {
+        "convenience": 43,
+        "laundry": 21,
+        "clinic": 12,
+        "pharmacy": 9,
+        "grocery": 50,
+        "study": 10,
+        "cafe": 218,
+        "gym": 47
+      }
+    },
+    {
+      "lawd": "26230",
+      "gu": "부산진구",
+      "dong": "초읍동",
+      "parts": [
+        "초읍동"
+      ],
+      "lat": 35.179351,
+      "lng": 129.048869,
+      "stores": 854,
+      "amenities": {
+        "convenience": 17,
+        "laundry": 9,
+        "clinic": 12,
+        "pharmacy": 13,
+        "grocery": 26,
+        "study": 3,
+        "cafe": 40,
+        "gym": 7
+      }
+    },
+    {
+      "lawd": "26260",
+      "gu": "동래구",
+      "dong": "낙민동",
+      "parts": [
+        "낙민동"
+      ],
+      "lat": 35.197957,
+      "lng": 129.091321,
+      "stores": 309,
+      "amenities": {
+        "convenience": 5,
+        "laundry": 5,
+        "clinic": 7,
+        "pharmacy": 4,
+        "grocery": 12,
+        "study": 1,
+        "cafe": 15,
+        "gym": 6
+      }
+    },
+    {
+      "lawd": "26260",
+      "gu": "동래구",
+      "dong": "명륜동",
+      "parts": [
+        "명륜동"
+      ],
+      "lat": 35.206052,
+      "lng": 129.08196,
+      "stores": 1420,
+      "amenities": {
+        "convenience": 21,
+        "laundry": 4,
+        "clinic": 14,
+        "pharmacy": 10,
+        "grocery": 15,
+        "study": 12,
+        "cafe": 53,
+        "gym": 15
+      }
+    },
+    {
+      "lawd": "26260",
+      "gu": "동래구",
+      "dong": "명장동",
+      "parts": [
+        "명장동"
+      ],
+      "lat": 35.204398,
+      "lng": 129.10272,
+      "stores": 834,
+      "amenities": {
+        "convenience": 12,
+        "laundry": 9,
+        "clinic": 6,
+        "pharmacy": 8,
+        "grocery": 33,
+        "study": 2,
+        "cafe": 34,
+        "gym": 2
+      }
+    },
+    {
+      "lawd": "26260",
+      "gu": "동래구",
+      "dong": "복천동",
+      "parts": [
+        "복천동"
+      ],
+      "lat": 35.20457,
+      "lng": 129.085935,
+      "stores": 379,
+      "amenities": {
+        "convenience": 3,
+        "laundry": 1,
+        "clinic": 1,
+        "pharmacy": 4,
+        "grocery": 10,
+        "study": 1,
+        "cafe": 18,
+        "gym": 1
+      }
+    },
+    {
+      "lawd": "26260",
+      "gu": "동래구",
+      "dong": "사직동",
+      "parts": [
+        "사직동"
+      ],
+      "lat": 35.198284,
+      "lng": 129.062988,
+      "stores": 2328,
+      "amenities": {
+        "convenience": 32,
+        "laundry": 24,
+        "clinic": 28,
+        "pharmacy": 28,
+        "grocery": 46,
+        "study": 21,
+        "cafe": 100,
+        "gym": 19
+      }
+    },
+    {
+      "lawd": "26260",
+      "gu": "동래구",
+      "dong": "수안동",
+      "parts": [
+        "수안동"
+      ],
+      "lat": 35.201707,
+      "lng": 129.085167,
+      "stores": 818,
+      "amenities": {
+        "convenience": 7,
+        "laundry": 2,
+        "clinic": 19,
+        "pharmacy": 10,
+        "grocery": 15,
+        "study": 1,
+        "cafe": 35,
+        "gym": 5
+      }
+    },
+    {
+      "lawd": "26260",
+      "gu": "동래구",
+      "dong": "안락동",
+      "parts": [
+        "안락동"
+      ],
+      "lat": 35.197442,
+      "lng": 129.10332,
+      "stores": 2064,
+      "amenities": {
+        "convenience": 25,
+        "laundry": 15,
+        "clinic": 22,
+        "pharmacy": 30,
+        "grocery": 45,
+        "study": 11,
+        "cafe": 102,
+        "gym": 12
+      }
+    },
+    {
+      "lawd": "26260",
+      "gu": "동래구",
+      "dong": "온천동",
+      "parts": [
+        "온천동"
+      ],
+      "lat": 35.211705,
+      "lng": 129.076423,
+      "stores": 3542,
+      "amenities": {
+        "convenience": 71,
+        "laundry": 33,
+        "clinic": 74,
+        "pharmacy": 59,
+        "grocery": 71,
+        "study": 14,
+        "cafe": 148,
+        "gym": 36
+      }
+    },
+    {
+      "lawd": "26260",
+      "gu": "동래구",
+      "dong": "칠산동",
+      "parts": [
+        "칠산동"
+      ],
+      "lat": 35.202634,
+      "lng": 129.089498,
+      "stores": 110,
+      "amenities": {
+        "convenience": 1,
+        "laundry": 1,
+        "clinic": 0,
+        "pharmacy": 0,
+        "grocery": 7,
+        "study": 0,
+        "cafe": 1,
+        "gym": 0
+      }
+    },
+    {
+      "lawd": "26290",
+      "gu": "남구",
+      "dong": "감만동",
+      "parts": [
+        "감만동"
+      ],
+      "lat": 35.11827,
+      "lng": 129.083392,
+      "stores": 377,
+      "amenities": {
+        "convenience": 6,
+        "laundry": 4,
+        "clinic": 3,
+        "pharmacy": 7,
+        "grocery": 9,
+        "study": 0,
+        "cafe": 9,
+        "gym": 2
+      }
+    },
+    {
+      "lawd": "26290",
+      "gu": "남구",
+      "dong": "대연동",
+      "parts": [
+        "대연동"
+      ],
+      "lat": 35.135769,
+      "lng": 129.0961,
+      "stores": 4791,
+      "amenities": {
+        "convenience": 96,
+        "laundry": 37,
+        "clinic": 72,
+        "pharmacy": 43,
+        "grocery": 91,
+        "study": 24,
+        "cafe": 237,
+        "gym": 44
+      }
+    },
+    {
+      "lawd": "26290",
+      "gu": "남구",
+      "dong": "문현동",
+      "parts": [
+        "문현동"
+      ],
+      "lat": 35.141843,
+      "lng": 129.070195,
+      "stores": 1555,
+      "amenities": {
+        "convenience": 24,
+        "laundry": 13,
+        "clinic": 8,
+        "pharmacy": 19,
+        "grocery": 46,
+        "study": 4,
+        "cafe": 78,
+        "gym": 9
+      }
+    },
+    {
+      "lawd": "26290",
+      "gu": "남구",
+      "dong": "용당동",
+      "parts": [
+        "용당동"
+      ],
+      "lat": 35.121907,
+      "lng": 129.0964,
+      "stores": 308,
+      "amenities": {
+        "convenience": 10,
+        "laundry": 2,
+        "clinic": 1,
+        "pharmacy": 1,
+        "grocery": 11,
+        "study": 0,
+        "cafe": 10,
+        "gym": 0
+      }
+    },
+    {
+      "lawd": "26290",
+      "gu": "남구",
+      "dong": "용호동",
+      "parts": [
+        "용호동"
+      ],
+      "lat": 35.11972,
+      "lng": 129.111512,
+      "stores": 1997,
+      "amenities": {
+        "convenience": 33,
+        "laundry": 17,
+        "clinic": 33,
+        "pharmacy": 37,
+        "grocery": 50,
+        "study": 13,
+        "cafe": 97,
+        "gym": 12
+      }
+    },
+    {
+      "lawd": "26290",
+      "gu": "남구",
+      "dong": "우암동",
+      "parts": [
+        "우암동"
+      ],
+      "lat": 35.125818,
+      "lng": 129.079786,
+      "stores": 298,
+      "amenities": {
+        "convenience": 6,
+        "laundry": 3,
+        "clinic": 0,
+        "pharmacy": 5,
+        "grocery": 15,
+        "study": 0,
+        "cafe": 12,
+        "gym": 1
+      }
+    },
+    {
+      "lawd": "26320",
+      "gu": "북구",
+      "dong": "구포동",
+      "parts": [
+        "구포동"
+      ],
+      "lat": 35.203378,
+      "lng": 129.00364,
+      "stores": 2300,
+      "amenities": {
+        "convenience": 44,
+        "laundry": 17,
+        "clinic": 8,
+        "pharmacy": 18,
+        "grocery": 94,
+        "study": 7,
+        "cafe": 84,
+        "gym": 9
+      }
+    },
+    {
+      "lawd": "26320",
+      "gu": "북구",
+      "dong": "금곡동",
+      "parts": [
+        "금곡동"
+      ],
+      "lat": 35.262376,
+      "lng": 129.016134,
+      "stores": 570,
+      "amenities": {
+        "convenience": 26,
+        "laundry": 8,
+        "clinic": 4,
+        "pharmacy": 6,
+        "grocery": 18,
+        "study": 4,
+        "cafe": 21,
+        "gym": 3
+      }
+    },
+    {
+      "lawd": "26320",
+      "gu": "북구",
+      "dong": "덕천동",
+      "parts": [
+        "덕천동"
+      ],
+      "lat": 35.211113,
+      "lng": 129.009172,
+      "stores": 1958,
+      "amenities": {
+        "convenience": 38,
+        "laundry": 9,
+        "clinic": 42,
+        "pharmacy": 34,
+        "grocery": 48,
+        "study": 6,
+        "cafe": 89,
+        "gym": 13
+      }
+    },
+    {
+      "lawd": "26320",
+      "gu": "북구",
+      "dong": "만덕동",
+      "parts": [
+        "만덕동"
+      ],
+      "lat": 35.210886,
+      "lng": 129.035125,
+      "stores": 1381,
+      "amenities": {
+        "convenience": 22,
+        "laundry": 19,
+        "clinic": 10,
+        "pharmacy": 15,
+        "grocery": 58,
+        "study": 9,
+        "cafe": 47,
+        "gym": 8
+      }
+    },
+    {
+      "lawd": "26320",
+      "gu": "북구",
+      "dong": "화명동",
+      "parts": [
+        "화명동"
+      ],
+      "lat": 35.234672,
+      "lng": 129.011673,
+      "stores": 2331,
+      "amenities": {
+        "convenience": 40,
+        "laundry": 24,
+        "clinic": 35,
+        "pharmacy": 28,
+        "grocery": 54,
+        "study": 30,
+        "cafe": 89,
+        "gym": 35
+      }
+    },
+    {
+      "lawd": "26350",
+      "gu": "해운대구",
+      "dong": "반송동",
+      "parts": [
+        "반송동"
+      ],
+      "lat": 35.22912,
+      "lng": 129.152389,
+      "stores": 1141,
+      "amenities": {
+        "convenience": 23,
+        "laundry": 14,
+        "clinic": 9,
+        "pharmacy": 20,
+        "grocery": 54,
+        "study": 3,
+        "cafe": 48,
+        "gym": 3
+      }
+    },
+    {
+      "lawd": "26350",
+      "gu": "해운대구",
+      "dong": "반여동",
+      "parts": [
+        "반여동"
+      ],
+      "lat": 35.200377,
+      "lng": 129.123425,
+      "stores": 1886,
+      "amenities": {
+        "convenience": 38,
+        "laundry": 20,
+        "clinic": 22,
+        "pharmacy": 31,
+        "grocery": 67,
+        "study": 12,
+        "cafe": 75,
+        "gym": 20
+      }
+    },
+    {
+      "lawd": "26350",
+      "gu": "해운대구",
+      "dong": "석대동",
+      "parts": [
+        "석대동"
+      ],
+      "lat": 35.220175,
+      "lng": 129.126892,
+      "stores": 87,
+      "amenities": {
+        "convenience": 2,
+        "laundry": 2,
+        "clinic": 0,
+        "pharmacy": 0,
+        "grocery": 0,
+        "study": 0,
+        "cafe": 4,
+        "gym": 0
+      }
+    },
+    {
+      "lawd": "26350",
+      "gu": "해운대구",
+      "dong": "송정동",
+      "parts": [
+        "송정동"
+      ],
+      "lat": 35.181656,
+      "lng": 129.202311,
+      "stores": 733,
+      "amenities": {
+        "convenience": 25,
+        "laundry": 4,
+        "clinic": 1,
+        "pharmacy": 3,
+        "grocery": 19,
+        "study": 0,
+        "cafe": 44,
+        "gym": 1
+      }
+    },
+    {
+      "lawd": "26350",
+      "gu": "해운대구",
+      "dong": "우동",
+      "parts": [
+        "우동"
+      ],
+      "lat": 35.166769,
+      "lng": 129.141958,
+      "stores": 5102,
+      "amenities": {
+        "convenience": 86,
+        "laundry": 33,
+        "clinic": 115,
+        "pharmacy": 36,
+        "grocery": 71,
+        "study": 20,
+        "cafe": 211,
+        "gym": 33
+      }
+    },
+    {
+      "lawd": "26350",
+      "gu": "해운대구",
+      "dong": "재송동",
+      "parts": [
+        "재송동"
+      ],
+      "lat": 35.184791,
+      "lng": 129.12541,
+      "stores": 2578,
+      "amenities": {
+        "convenience": 31,
+        "laundry": 26,
+        "clinic": 18,
+        "pharmacy": 23,
+        "grocery": 42,
+        "study": 9,
+        "cafe": 97,
+        "gym": 20
+      }
+    },
+    {
+      "lawd": "26350",
+      "gu": "해운대구",
+      "dong": "좌동",
+      "parts": [
+        "좌동"
+      ],
+      "lat": 35.170979,
+      "lng": 129.176663,
+      "stores": 3170,
+      "amenities": {
+        "convenience": 44,
+        "laundry": 30,
+        "clinic": 51,
+        "pharmacy": 40,
+        "grocery": 47,
+        "study": 42,
+        "cafe": 112,
+        "gym": 38
+      }
+    },
+    {
+      "lawd": "26350",
+      "gu": "해운대구",
+      "dong": "중동",
+      "parts": [
+        "중동"
+      ],
+      "lat": 35.162288,
+      "lng": 129.168929,
+      "stores": 2780,
+      "amenities": {
+        "convenience": 57,
+        "laundry": 21,
+        "clinic": 30,
+        "pharmacy": 17,
+        "grocery": 45,
+        "study": 3,
+        "cafe": 153,
+        "gym": 19
+      }
+    },
+    {
+      "lawd": "26380",
+      "gu": "사하구",
+      "dong": "감천동",
+      "parts": [
+        "감천동"
+      ],
+      "lat": 35.09075,
+      "lng": 129.005644,
+      "stores": 771,
+      "amenities": {
+        "convenience": 9,
+        "laundry": 7,
+        "clinic": 2,
+        "pharmacy": 9,
+        "grocery": 49,
+        "study": 4,
+        "cafe": 42,
+        "gym": 3
+      }
+    },
+    {
+      "lawd": "26380",
+      "gu": "사하구",
+      "dong": "괴정동",
+      "parts": [
+        "괴정동"
+      ],
+      "lat": 35.09977,
+      "lng": 128.992984,
+      "stores": 1988,
+      "amenities": {
+        "convenience": 31,
+        "laundry": 20,
+        "clinic": 25,
+        "pharmacy": 27,
+        "grocery": 52,
+        "study": 11,
+        "cafe": 68,
+        "gym": 6
+      }
+    },
+    {
+      "lawd": "26380",
+      "gu": "사하구",
+      "dong": "구평동",
+      "parts": [
+        "구평동"
+      ],
+      "lat": 35.080962,
+      "lng": 128.987129,
+      "stores": 280,
+      "amenities": {
+        "convenience": 11,
+        "laundry": 4,
+        "clinic": 0,
+        "pharmacy": 1,
+        "grocery": 20,
+        "study": 0,
+        "cafe": 11,
+        "gym": 1
+      }
+    },
+    {
+      "lawd": "26380",
+      "gu": "사하구",
+      "dong": "다대동",
+      "parts": [
+        "다대동"
+      ],
+      "lat": 35.057421,
+      "lng": 128.97139,
+      "stores": 1656,
+      "amenities": {
+        "convenience": 45,
+        "laundry": 15,
+        "clinic": 22,
+        "pharmacy": 24,
+        "grocery": 43,
+        "study": 12,
+        "cafe": 67,
+        "gym": 17
+      }
+    },
+    {
+      "lawd": "26380",
+      "gu": "사하구",
+      "dong": "당리동",
+      "parts": [
+        "당리동"
+      ],
+      "lat": 35.104591,
+      "lng": 128.974804,
+      "stores": 1051,
+      "amenities": {
+        "convenience": 17,
+        "laundry": 16,
+        "clinic": 14,
+        "pharmacy": 20,
+        "grocery": 18,
+        "study": 4,
+        "cafe": 43,
+        "gym": 12
+      }
+    },
+    {
+      "lawd": "26380",
+      "gu": "사하구",
+      "dong": "신평동",
+      "parts": [
+        "신평동"
+      ],
+      "lat": 35.092431,
+      "lng": 128.968573,
+      "stores": 1231,
+      "amenities": {
+        "convenience": 23,
+        "laundry": 16,
+        "clinic": 1,
+        "pharmacy": 11,
+        "grocery": 42,
+        "study": 4,
+        "cafe": 46,
+        "gym": 5
+      }
+    },
+    {
+      "lawd": "26380",
+      "gu": "사하구",
+      "dong": "장림동",
+      "parts": [
+        "장림동"
+      ],
+      "lat": 35.080349,
+      "lng": 128.970705,
+      "stores": 1293,
+      "amenities": {
+        "convenience": 38,
+        "laundry": 20,
+        "clinic": 16,
+        "pharmacy": 17,
+        "grocery": 41,
+        "study": 4,
+        "cafe": 49,
+        "gym": 8
+      }
+    },
+    {
+      "lawd": "26380",
+      "gu": "사하구",
+      "dong": "하단동",
+      "parts": [
+        "하단동"
+      ],
+      "lat": 35.107439,
+      "lng": 128.964732,
+      "stores": 2440,
+      "amenities": {
+        "convenience": 50,
+        "laundry": 25,
+        "clinic": 34,
+        "pharmacy": 19,
+        "grocery": 45,
+        "study": 12,
+        "cafe": 104,
+        "gym": 20
+      }
+    },
+    {
+      "lawd": "26410",
+      "gu": "금정구",
+      "dong": "구서동",
+      "parts": [
+        "구서동"
+      ],
+      "lat": 35.249293,
+      "lng": 129.089289,
+      "stores": 1687,
+      "amenities": {
+        "convenience": 31,
+        "laundry": 16,
+        "clinic": 21,
+        "pharmacy": 20,
+        "grocery": 37,
+        "study": 15,
+        "cafe": 74,
+        "gym": 24
+      }
+    },
+    {
+      "lawd": "26410",
+      "gu": "금정구",
+      "dong": "금사동",
+      "parts": [
+        "금사동"
+      ],
+      "lat": 35.218909,
+      "lng": 129.112248,
+      "stores": 451,
+      "amenities": {
+        "convenience": 11,
+        "laundry": 6,
+        "clinic": 2,
+        "pharmacy": 4,
+        "grocery": 15,
+        "study": 0,
+        "cafe": 18,
+        "gym": 0
+      }
+    },
+    {
+      "lawd": "26410",
+      "gu": "금정구",
+      "dong": "금성동",
+      "parts": [
+        "금성동"
+      ],
+      "lat": 35.249985,
+      "lng": 129.055783,
+      "stores": 113,
+      "amenities": {
+        "convenience": 0,
+        "laundry": 0,
+        "clinic": 0,
+        "pharmacy": 1,
+        "grocery": 6,
+        "study": 0,
+        "cafe": 9,
+        "gym": 0
+      }
+    },
+    {
+      "lawd": "26410",
+      "gu": "금정구",
+      "dong": "남산동",
+      "parts": [
+        "남산동"
+      ],
+      "lat": 35.267074,
+      "lng": 129.089689,
+      "stores": 1247,
+      "amenities": {
+        "convenience": 28,
+        "laundry": 16,
+        "clinic": 11,
+        "pharmacy": 14,
+        "grocery": 32,
+        "study": 4,
+        "cafe": 51,
+        "gym": 9
+      }
+    },
+    {
+      "lawd": "26410",
+      "gu": "금정구",
+      "dong": "노포동",
+      "parts": [
+        "노포동"
+      ],
+      "lat": 35.284685,
+      "lng": 129.095481,
+      "stores": 79,
+      "amenities": {
+        "convenience": 5,
+        "laundry": 0,
+        "clinic": 0,
+        "pharmacy": 1,
+        "grocery": 5,
+        "study": 0,
+        "cafe": 4,
+        "gym": 1
+      }
+    },
+    {
+      "lawd": "26410",
+      "gu": "금정구",
+      "dong": "두구동",
+      "parts": [
+        "두구동"
+      ],
+      "lat": 35.294736,
+      "lng": 129.110491,
+      "stores": 171,
+      "amenities": {
+        "convenience": 5,
+        "laundry": 1,
+        "clinic": 0,
+        "pharmacy": 1,
+        "grocery": 9,
+        "study": 0,
+        "cafe": 6,
+        "gym": 0
+      }
+    },
+    {
+      "lawd": "26410",
+      "gu": "금정구",
+      "dong": "부곡동",
+      "parts": [
+        "부곡동"
+      ],
+      "lat": 35.22873,
+      "lng": 129.091352,
+      "stores": 1788,
+      "amenities": {
+        "convenience": 31,
+        "laundry": 26,
+        "clinic": 12,
+        "pharmacy": 23,
+        "grocery": 55,
+        "study": 10,
+        "cafe": 96,
+        "gym": 19
+      }
+    },
+    {
+      "lawd": "26410",
+      "gu": "금정구",
+      "dong": "서동",
+      "parts": [
+        "서동"
+      ],
+      "lat": 35.215368,
+      "lng": 129.103708,
+      "stores": 1293,
+      "amenities": {
+        "convenience": 15,
+        "laundry": 27,
+        "clinic": 13,
+        "pharmacy": 21,
+        "grocery": 41,
+        "study": 1,
+        "cafe": 42,
+        "gym": 4
+      }
+    },
+    {
+      "lawd": "26410",
+      "gu": "금정구",
+      "dong": "선동",
+      "parts": [
+        "선동"
+      ],
+      "lat": 35.267033,
+      "lng": 129.111809,
+      "stores": 38,
+      "amenities": {
+        "convenience": 0,
+        "laundry": 0,
+        "clinic": 0,
+        "pharmacy": 0,
+        "grocery": 0,
+        "study": 0,
+        "cafe": 6,
+        "gym": 0
+      }
+    },
+    {
+      "lawd": "26410",
+      "gu": "금정구",
+      "dong": "오륜동",
+      "parts": [
+        "오륜동"
+      ],
+      "lat": 35.247967,
+      "lng": 129.114384,
+      "stores": 40,
+      "amenities": {
+        "convenience": 0,
+        "laundry": 0,
+        "clinic": 0,
+        "pharmacy": 0,
+        "grocery": 1,
+        "study": 0,
+        "cafe": 5,
+        "gym": 0
+      }
+    },
+    {
+      "lawd": "26410",
+      "gu": "금정구",
+      "dong": "장전동",
+      "parts": [
+        "장전동"
+      ],
+      "lat": 35.230985,
+      "lng": 129.085894,
+      "stores": 2764,
+      "amenities": {
+        "convenience": 49,
+        "laundry": 15,
+        "clinic": 15,
+        "pharmacy": 21,
+        "grocery": 54,
+        "study": 29,
+        "cafe": 180,
+        "gym": 23
+      }
+    },
+    {
+      "lawd": "26410",
+      "gu": "금정구",
+      "dong": "청룡동",
+      "parts": [
+        "청룡동"
+      ],
+      "lat": 35.275413,
+      "lng": 129.089315,
+      "stores": 220,
+      "amenities": {
+        "convenience": 8,
+        "laundry": 2,
+        "clinic": 3,
+        "pharmacy": 1,
+        "grocery": 7,
+        "study": 0,
+        "cafe": 26,
+        "gym": 1
+      }
+    },
+    {
+      "lawd": "26410",
+      "gu": "금정구",
+      "dong": "회동동",
+      "parts": [
+        "회동동"
+      ],
+      "lat": 35.227623,
+      "lng": 129.117362,
+      "stores": 137,
+      "amenities": {
+        "convenience": 2,
+        "laundry": 6,
+        "clinic": 0,
+        "pharmacy": 0,
+        "grocery": 5,
+        "study": 0,
+        "cafe": 3,
+        "gym": 0
+      }
+    },
+    {
+      "lawd": "26440",
+      "gu": "강서구",
+      "dong": "강동동",
+      "parts": [
+        "강동동"
+      ],
+      "lat": 35.199271,
+      "lng": 128.925752,
+      "stores": 364,
+      "amenities": {
+        "convenience": 10,
+        "laundry": 4,
+        "clinic": 0,
+        "pharmacy": 2,
+        "grocery": 16,
+        "study": 0,
+        "cafe": 16,
+        "gym": 0
+      }
+    },
+    {
+      "lawd": "26440",
+      "gu": "강서구",
+      "dong": "구랑동",
+      "parts": [
+        "구랑동"
+      ],
+      "lat": 35.132195,
+      "lng": 128.855472,
+      "stores": 61,
+      "amenities": {
+        "convenience": 7,
+        "laundry": 0,
+        "clinic": 0,
+        "pharmacy": 0,
+        "grocery": 1,
+        "study": 0,
+        "cafe": 5,
+        "gym": 0
+      }
+    },
+    {
+      "lawd": "26440",
+      "gu": "강서구",
+      "dong": "녹산동",
+      "parts": [
+        "녹산동"
+      ],
+      "lat": 35.114152,
+      "lng": 128.886252,
+      "stores": 205,
+      "amenities": {
+        "convenience": 3,
+        "laundry": 0,
+        "clinic": 0,
+        "pharmacy": 0,
+        "grocery": 4,
+        "study": 0,
+        "cafe": 13,
+        "gym": 0
+      }
+    },
+    {
+      "lawd": "26440",
+      "gu": "강서구",
+      "dong": "대저1동",
+      "parts": [
+        "대저1동"
+      ],
+      "lat": 35.214648,
+      "lng": 128.977005,
+      "stores": 737,
+      "amenities": {
+        "convenience": 16,
+        "laundry": 11,
+        "clinic": 1,
+        "pharmacy": 3,
+        "grocery": 34,
+        "study": 0,
+        "cafe": 28,
+        "gym": 0
+      }
+    },
+    {
+      "lawd": "26440",
+      "gu": "강서구",
+      "dong": "대저2동",
+      "parts": [
+        "대저2동"
+      ],
+      "lat": 35.16734,
+      "lng": 128.954182,
+      "stores": 825,
+      "amenities": {
+        "convenience": 25,
+        "laundry": 2,
+        "clinic": 3,
+        "pharmacy": 3,
+        "grocery": 29,
+        "study": 0,
+        "cafe": 40,
+        "gym": 0
+      }
+    },
+    {
+      "lawd": "26440",
+      "gu": "강서구",
+      "dong": "대항동",
+      "parts": [
+        "대항동"
+      ],
+      "lat": 35.01258,
+      "lng": 128.82815,
+      "stores": 43,
+      "amenities": {
+        "convenience": 1,
+        "laundry": 0,
+        "clinic": 0,
+        "pharmacy": 0,
+        "grocery": 4,
+        "study": 0,
+        "cafe": 6,
+        "gym": 0
+      }
+    },
+    {
+      "lawd": "26440",
+      "gu": "강서구",
+      "dong": "동선동",
+      "parts": [
+        "동선동"
+      ],
+      "lat": 35.055088,
+      "lng": 128.833394,
+      "stores": 37,
+      "amenities": {
+        "convenience": 1,
+        "laundry": 0,
+        "clinic": 0,
+        "pharmacy": 0,
+        "grocery": 0,
+        "study": 0,
+        "cafe": 3,
+        "gym": 0
+      }
+    },
+    {
+      "lawd": "26440",
+      "gu": "강서구",
+      "dong": "명지동",
+      "parts": [
+        "명지동"
+      ],
+      "lat": 35.095341,
+      "lng": 128.910855,
+      "stores": 3866,
+      "amenities": {
+        "convenience": 62,
+        "laundry": 16,
+        "clinic": 29,
+        "pharmacy": 33,
+        "grocery": 67,
+        "study": 31,
+        "cafe": 193,
+        "gym": 41
+      }
+    },
+    {
+      "lawd": "26440",
+      "gu": "강서구",
+      "dong": "미음동",
+      "parts": [
+        "미음동"
+      ],
+      "lat": 35.153201,
+      "lng": 128.865647,
+      "stores": 92,
+      "amenities": {
+        "convenience": 5,
+        "laundry": 1,
+        "clinic": 0,
+        "pharmacy": 0,
+        "grocery": 3,
+        "study": 0,
+        "cafe": 4,
+        "gym": 0
+      }
+    },
+    {
+      "lawd": "26440",
+      "gu": "강서구",
+      "dong": "범방동",
+      "parts": [
+        "범방동"
+      ],
+      "lat": 35.149233,
+      "lng": 128.881712,
+      "stores": 178,
+      "amenities": {
+        "convenience": 9,
+        "laundry": 1,
+        "clinic": 0,
+        "pharmacy": 0,
+        "grocery": 4,
+        "study": 0,
+        "cafe": 11,
+        "gym": 0
+      }
+    },
+    {
+      "lawd": "26440",
+      "gu": "강서구",
+      "dong": "봉림동",
+      "parts": [
+        "봉림동"
+      ],
+      "lat": 35.176634,
+      "lng": 128.89874,
+      "stores": 67,
+      "amenities": {
+        "convenience": 0,
+        "laundry": 0,
+        "clinic": 0,
+        "pharmacy": 0,
+        "grocery": 3,
+        "study": 0,
+        "cafe": 5,
+        "gym": 0
+      }
+    },
+    {
+      "lawd": "26440",
+      "gu": "강서구",
+      "dong": "생곡동",
+      "parts": [
+        "생곡동"
+      ],
+      "lat": 35.136637,
+      "lng": 128.882277,
+      "stores": 69,
+      "amenities": {
+        "convenience": 4,
+        "laundry": 0,
+        "clinic": 0,
+        "pharmacy": 0,
+        "grocery": 0,
+        "study": 0,
+        "cafe": 5,
+        "gym": 0
+      }
+    },
+    {
+      "lawd": "26440",
+      "gu": "강서구",
+      "dong": "성북동",
+      "parts": [
+        "성북동"
+      ],
+      "lat": 35.064454,
+      "lng": 128.832393,
+      "stores": 69,
+      "amenities": {
+        "convenience": 5,
+        "laundry": 0,
+        "clinic": 0,
+        "pharmacy": 0,
+        "grocery": 2,
+        "study": 0,
+        "cafe": 2,
+        "gym": 0
+      }
+    },
+    {
+      "lawd": "26440",
+      "gu": "강서구",
+      "dong": "송정동",
+      "parts": [
+        "송정동"
+      ],
+      "lat": 35.093881,
+      "lng": 128.844648,
+      "stores": 306,
+      "amenities": {
+        "convenience": 7,
+        "laundry": 1,
+        "clinic": 1,
+        "pharmacy": 2,
+        "grocery": 12,
+        "study": 0,
+        "cafe": 11,
+        "gym": 0
+      }
+    },
+    {
+      "lawd": "26440",
+      "gu": "강서구",
+      "dong": "신호동",
+      "parts": [
+        "신호동"
+      ],
+      "lat": 35.084846,
+      "lng": 128.878184,
+      "stores": 658,
+      "amenities": {
+        "convenience": 23,
+        "laundry": 9,
+        "clinic": 3,
+        "pharmacy": 3,
+        "grocery": 19,
+        "study": 3,
+        "cafe": 30,
+        "gym": 8
+      }
+    },
+    {
+      "lawd": "26440",
+      "gu": "강서구",
+      "dong": "죽림동",
+      "parts": [
+        "죽림동"
+      ],
+      "lat": 35.195845,
+      "lng": 128.901406,
+      "stores": 68,
+      "amenities": {
+        "convenience": 4,
+        "laundry": 0,
+        "clinic": 0,
+        "pharmacy": 0,
+        "grocery": 0,
+        "study": 0,
+        "cafe": 4,
+        "gym": 0
+      }
+    },
+    {
+      "lawd": "26440",
+      "gu": "강서구",
+      "dong": "지사동",
+      "parts": [
+        "지사동"
+      ],
+      "lat": 35.149979,
+      "lng": 128.833232,
+      "stores": 233,
+      "amenities": {
+        "convenience": 6,
+        "laundry": 4,
+        "clinic": 2,
+        "pharmacy": 1,
+        "grocery": 11,
+        "study": 0,
+        "cafe": 10,
+        "gym": 1
+      }
+    },
+    {
+      "lawd": "26440",
+      "gu": "강서구",
+      "dong": "천성동",
+      "parts": [
+        "천성동"
+      ],
+      "lat": 35.031685,
+      "lng": 128.814775,
+      "stores": 78,
+      "amenities": {
+        "convenience": 5,
+        "laundry": 0,
+        "clinic": 0,
+        "pharmacy": 0,
+        "grocery": 0,
+        "study": 0,
+        "cafe": 12,
+        "gym": 0
+      }
+    },
+    {
+      "lawd": "26440",
+      "gu": "강서구",
+      "dong": "화전동",
+      "parts": [
+        "화전동"
+      ],
+      "lat": 35.110115,
+      "lng": 128.881265,
+      "stores": 181,
+      "amenities": {
+        "convenience": 9,
+        "laundry": 1,
+        "clinic": 0,
+        "pharmacy": 0,
+        "grocery": 10,
+        "study": 0,
+        "cafe": 8,
+        "gym": 0
+      }
+    },
+    {
+      "lawd": "26470",
+      "gu": "연제구",
+      "dong": "거제동",
+      "parts": [
+        "거제동"
+      ],
+      "lat": 35.190795,
+      "lng": 129.073775,
+      "stores": 3084,
+      "amenities": {
+        "convenience": 38,
+        "laundry": 20,
+        "clinic": 27,
+        "pharmacy": 19,
+        "grocery": 48,
+        "study": 15,
+        "cafe": 120,
+        "gym": 15
+      }
+    },
+    {
+      "lawd": "26470",
+      "gu": "연제구",
+      "dong": "연산동",
+      "parts": [
+        "연산동"
+      ],
+      "lat": 35.185092,
+      "lng": 129.085675,
+      "stores": 6984,
+      "amenities": {
+        "convenience": 107,
+        "laundry": 63,
+        "clinic": 104,
+        "pharmacy": 79,
+        "grocery": 146,
+        "study": 22,
+        "cafe": 281,
+        "gym": 57
+      }
+    },
+    {
+      "lawd": "26500",
+      "gu": "수영구",
+      "dong": "광안동",
+      "parts": [
+        "광안동"
+      ],
+      "lat": 35.159886,
+      "lng": 129.114484,
+      "stores": 3780,
+      "amenities": {
+        "convenience": 72,
+        "laundry": 36,
+        "clinic": 46,
+        "pharmacy": 41,
+        "grocery": 67,
+        "study": 14,
+        "cafe": 199,
+        "gym": 27
+      }
+    },
+    {
+      "lawd": "26500",
+      "gu": "수영구",
+      "dong": "남천동",
+      "parts": [
+        "남천동"
+      ],
+      "lat": 35.143582,
+      "lng": 129.110562,
+      "stores": 1994,
+      "amenities": {
+        "convenience": 23,
+        "laundry": 5,
+        "clinic": 22,
+        "pharmacy": 22,
+        "grocery": 28,
+        "study": 8,
+        "cafe": 98,
+        "gym": 28
+      }
+    },
+    {
+      "lawd": "26500",
+      "gu": "수영구",
+      "dong": "망미동",
+      "parts": [
+        "망미동"
+      ],
+      "lat": 35.174445,
+      "lng": 129.106657,
+      "stores": 1336,
+      "amenities": {
+        "convenience": 25,
+        "laundry": 14,
+        "clinic": 5,
+        "pharmacy": 14,
+        "grocery": 33,
+        "study": 3,
+        "cafe": 66,
+        "gym": 3
+      }
+    },
+    {
+      "lawd": "26500",
+      "gu": "수영구",
+      "dong": "민락동",
+      "parts": [
+        "민락동"
+      ],
+      "lat": 35.156635,
+      "lng": 129.124295,
+      "stores": 1888,
+      "amenities": {
+        "convenience": 38,
+        "laundry": 11,
+        "clinic": 5,
+        "pharmacy": 8,
+        "grocery": 35,
+        "study": 0,
+        "cafe": 89,
+        "gym": 10
+      }
+    },
+    {
+      "lawd": "26500",
+      "gu": "수영구",
+      "dong": "수영동",
+      "parts": [
+        "수영동"
+      ],
+      "lat": 35.169455,
+      "lng": 129.116684,
+      "stores": 1207,
+      "amenities": {
+        "convenience": 14,
+        "laundry": 7,
+        "clinic": 15,
+        "pharmacy": 9,
+        "grocery": 13,
+        "study": 5,
+        "cafe": 36,
+        "gym": 9
+      }
+    },
+    {
+      "lawd": "26530",
+      "gu": "사상구",
+      "dong": "감전동",
+      "parts": [
+        "감전동"
+      ],
+      "lat": 35.154653,
+      "lng": 128.984197,
+      "stores": 1409,
+      "amenities": {
+        "convenience": 24,
+        "laundry": 6,
+        "clinic": 5,
+        "pharmacy": 9,
+        "grocery": 41,
+        "study": 0,
+        "cafe": 54,
+        "gym": 1
+      }
+    },
+    {
+      "lawd": "26530",
+      "gu": "사상구",
+      "dong": "괘법동",
+      "parts": [
+        "괘법동"
+      ],
+      "lat": 35.164335,
+      "lng": 128.982735,
+      "stores": 2410,
+      "amenities": {
+        "convenience": 46,
+        "laundry": 16,
+        "clinic": 22,
+        "pharmacy": 17,
+        "grocery": 45,
+        "study": 6,
+        "cafe": 96,
+        "gym": 9
+      }
+    },
+    {
+      "lawd": "26530",
+      "gu": "사상구",
+      "dong": "덕포동",
+      "parts": [
+        "덕포동"
+      ],
+      "lat": 35.17239,
+      "lng": 128.984201,
+      "stores": 1021,
+      "amenities": {
+        "convenience": 21,
+        "laundry": 6,
+        "clinic": 3,
+        "pharmacy": 8,
+        "grocery": 35,
+        "study": 1,
+        "cafe": 52,
+        "gym": 6
+      }
+    },
+    {
+      "lawd": "26530",
+      "gu": "사상구",
+      "dong": "모라동",
+      "parts": [
+        "모라동"
+      ],
+      "lat": 35.188637,
+      "lng": 128.989997,
+      "stores": 1190,
+      "amenities": {
+        "convenience": 28,
+        "laundry": 15,
+        "clinic": 5,
+        "pharmacy": 10,
+        "grocery": 43,
+        "study": 3,
+        "cafe": 47,
+        "gym": 8
+      }
+    },
+    {
+      "lawd": "26530",
+      "gu": "사상구",
+      "dong": "삼락동",
+      "parts": [
+        "삼락동"
+      ],
+      "lat": 35.172622,
+      "lng": 128.980132,
+      "stores": 390,
+      "amenities": {
+        "convenience": 7,
+        "laundry": 4,
+        "clinic": 0,
+        "pharmacy": 1,
+        "grocery": 28,
+        "study": 0,
+        "cafe": 16,
+        "gym": 1
+      }
+    },
+    {
+      "lawd": "26530",
+      "gu": "사상구",
+      "dong": "엄궁동",
+      "parts": [
+        "엄궁동"
+      ],
+      "lat": 35.128507,
+      "lng": 128.97199,
+      "stores": 635,
+      "amenities": {
+        "convenience": 16,
+        "laundry": 10,
+        "clinic": 3,
+        "pharmacy": 6,
+        "grocery": 18,
+        "study": 3,
+        "cafe": 21,
+        "gym": 3
+      }
+    },
+    {
+      "lawd": "26530",
+      "gu": "사상구",
+      "dong": "주례동",
+      "parts": [
+        "주례동"
+      ],
+      "lat": 35.150141,
+      "lng": 129.006103,
+      "stores": 1594,
+      "amenities": {
+        "convenience": 46,
+        "laundry": 26,
+        "clinic": 14,
+        "pharmacy": 11,
+        "grocery": 49,
+        "study": 6,
+        "cafe": 72,
+        "gym": 16
+      }
+    },
+    {
+      "lawd": "26530",
+      "gu": "사상구",
+      "dong": "학장동",
+      "parts": [
+        "학장동"
+      ],
+      "lat": 35.140895,
+      "lng": 128.983875,
+      "stores": 770,
+      "amenities": {
+        "convenience": 12,
+        "laundry": 13,
+        "clinic": 5,
+        "pharmacy": 11,
+        "grocery": 36,
+        "study": 3,
+        "cafe": 24,
+        "gym": 7
+      }
+    },
+    {
+      "lawd": "26710",
+      "gu": "기장군",
+      "dong": "기장읍",
+      "parts": [
+        "기장읍"
+      ],
+      "lat": 35.241483,
+      "lng": 129.215432,
+      "stores": 3382,
+      "amenities": {
+        "convenience": 71,
+        "laundry": 44,
+        "clinic": 21,
+        "pharmacy": 30,
+        "grocery": 86,
+        "study": 6,
+        "cafe": 175,
+        "gym": 12
+      }
+    },
+    {
+      "lawd": "26710",
+      "gu": "기장군",
+      "dong": "일광읍",
+      "parts": [
+        "일광읍"
+      ],
+      "lat": 35.26675,
+      "lng": 129.230599,
+      "stores": 1451,
+      "amenities": {
+        "convenience": 26,
+        "laundry": 10,
+        "clinic": 16,
+        "pharmacy": 9,
+        "grocery": 39,
+        "study": 4,
+        "cafe": 120,
+        "gym": 11
+      }
+    },
+    {
+      "lawd": "26710",
+      "gu": "기장군",
+      "dong": "장안읍",
+      "parts": [
+        "장안읍"
+      ],
+      "lat": 35.326602,
+      "lng": 129.252399,
+      "stores": 902,
+      "amenities": {
+        "convenience": 26,
+        "laundry": 2,
+        "clinic": 3,
+        "pharmacy": 7,
+        "grocery": 33,
+        "study": 0,
+        "cafe": 54,
+        "gym": 0
+      }
+    },
+    {
+      "lawd": "26710",
+      "gu": "기장군",
+      "dong": "정관읍",
+      "parts": [
+        "정관읍"
+      ],
+      "lat": 35.322302,
+      "lng": 129.177448,
+      "stores": 2630,
+      "amenities": {
+        "convenience": 51,
+        "laundry": 25,
+        "clinic": 21,
+        "pharmacy": 24,
+        "grocery": 55,
+        "study": 23,
+        "cafe": 128,
+        "gym": 25
+      }
+    },
+    {
+      "lawd": "26710",
+      "gu": "기장군",
+      "dong": "철마면",
+      "parts": [
+        "철마면"
+      ],
+      "lat": 35.274702,
+      "lng": 129.157322,
+      "stores": 266,
+      "amenities": {
+        "convenience": 2,
+        "laundry": 2,
+        "clinic": 1,
+        "pharmacy": 3,
+        "grocery": 20,
+        "study": 0,
+        "cafe": 10,
+        "gym": 0
+      }
+    }
+  ],
+  "skipped": [
+    "강서구 죽동동(27)",
+    "강서구 식만동(22)",
+    "강서구 눌차동(8)"
+  ]
+}

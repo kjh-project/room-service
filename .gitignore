@@ -1,0 +1,7 @@
+node_modules/
+.next/
+out/
+# 공공데이터 원본(큰 파일)과 API 응답 캐시는 올리지 않음
+raw/
+cache/
+.env*

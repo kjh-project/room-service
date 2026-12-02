@@ -1,0 +1,19 @@
+{
+  "name": "room-service",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "data:dongs": "node scripts/make-dongs.mjs",
+    "data:rent": "node scripts/build-rent.mjs",
+    "data:bus": "node scripts/fetch-bus.mjs",
+    "data:commute": "node scripts/make-commute.mjs"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}
