@@ -31,7 +31,7 @@ export default async function SchoolPage({ params }) {
   const byId = Object.fromEntries(dongs.map((d) => [d.id, d]));
 
   return (
-    <>
+    <div className="wide">
       <section className="school-head">
         <p className="crumb"><Link href="/">학교 바꾸기</Link></p>
         <h1>{school.name} 근처, 어느 동네에 살까</h1>
@@ -99,6 +99,6 @@ export default async function SchoolPage({ params }) {
         </p>
         <p>쓴 숫자와 데이터는 <Link href="/method/">계산 방법</Link>에 모두 정리했어요.</p>
       </details>
-    </>
+    </div>
   );
 }

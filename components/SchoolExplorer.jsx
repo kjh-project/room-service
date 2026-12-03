@@ -66,9 +66,10 @@ export default function SchoolExplorer({ school, dongs, highlight }) {
   const [showAll, setShowAll] = useState(false);
   useEffect(() => setShowAll(false), [maxMin, budget, kind, sort]); // 조건을 바꾸면 다시 처음 몇 곳만
   const limit = showAll ? list.length : FIRST; // 숨긴 동네도 페이지 안에는 있음
+  const [focusId, setFocusId] = useState(null); // 목록에서 마우스를 올린 동네 → 지도에서 표시
 
   return (
-    <>
+    <div className="explore">
       <form className="filters" onSubmit={(e) => e.preventDefault()} aria-label="동네 고르기">
         <label>
           통학 시간
@@ -98,8 +99,12 @@ export default function SchoolExplorer({ school, dongs, highlight }) {
         </label>
       </form>
 
-      <CommuteMap school={school} dongs={dongs} visible={visible} highlight={highlight} />
+      <div className="explore-body">
+      <div className="explore-map">
+        <CommuteMap school={school} dongs={dongs} visible={visible} highlight={highlight} focusId={focusId} />
+      </div>
 
+      <div className="explore-list">
       <p className="result-count" aria-live="polite">조건에 맞는 동네 {list.length}곳</p>
       <Legend />
 
@@ -110,7 +115,13 @@ export default function SchoolExplorer({ school, dongs, highlight }) {
           {list.map((d, i) => {
             const r = pick(d.rent, kind);
             return (
-              <li key={d.id} className="dong" hidden={i >= limit}>
+              <li
+                key={d.id}
+                className="dong"
+                hidden={i >= limit}
+                onMouseEnter={() => setFocusId(d.id)}
+                onMouseLeave={() => setFocusId((f) => (f === d.id ? null : f))}
+              >
                 <div className="dong-min num">
                   <b>{d.min}</b>
                   <span>분</span>
@@ -148,6 +159,8 @@ export default function SchoolExplorer({ school, dongs, highlight }) {
           나머지 동네 {list.length - limit}곳 더 보기
         </button>
       )}
-    </>
+      </div>
+      </div>
+    </div>
   );
 }
