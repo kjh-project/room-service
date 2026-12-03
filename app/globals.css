@@ -546,3 +546,19 @@ main { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem 4rem; }
   .answer-nums { gap: 1.25rem; }
   .answer-nums b { font-size: 2.2rem; }
 }
+
+/* 첫 화면 학교 목록: 학교마다 가장 가까운 동네 한 줄 답 */
+.school-rows { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(21rem, 1fr)); gap: .5rem; }
+.school-row {
+  display: grid; grid-template-columns: 1fr auto; grid-template-areas: "name go" "ans go"; align-items: center; gap: .15rem .75rem;
+  padding: .75rem 1rem;
+  background: var(--control-bg); border: 1.5px solid var(--control-border); border-radius: 10px; box-shadow: var(--control-shadow);
+  color: var(--ink); text-decoration: none;
+}
+.school-row:hover { border-color: var(--brand); background: var(--control-hover); }
+.school-row-name { grid-area: name; font-weight: 700; font-size: 1.05rem; }
+.school-row-ans { grid-area: ans; font-size: .9rem; color: var(--muted); }
+.school-row-ans b { color: var(--ink); font-weight: 700; }
+.school-row-nums { display: block; margin-top: .1rem; white-space: nowrap; }
+.school-row-nums b { font-size: 1.05rem; }
+.school-row-go { grid-area: go; font-size: 1.4rem; font-weight: 700; color: var(--brand-ink); }
