@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import SchoolExplorer from '@/components/SchoolExplorer';
-import { RouteBar } from '@/components/Route';
+import AnswerCard from '@/components/AnswerCard';
 import { getSchools, getSchoolPage, getMeta, MAX_MINUTES } from '@/lib/data';
 
 export function generateStaticParams() {
@@ -35,37 +35,27 @@ export default async function SchoolPage({ params }) {
       <section className="school-head">
         <p className="crumb"><Link href="/">학교 바꾸기</Link></p>
         <h1>{school.name} 근처, 어느 동네에 살까</h1>
-        <p>
-          학교까지 {MAX_MINUTES}분 안에 갈 수 있는 부산 동네 {dongs.length}곳을 통학 시간과 원룸 월세로 비교해요.
-          월세는 {ym(meta.rentPeriod.from)}부터 {ym(meta.rentPeriod.to)}까지 실제로 신고된 계약이에요.
-        </p>
+        <p>학교까지 {MAX_MINUTES}분 안 동네 {dongs.length}곳을 통학 시간과 원룸 월세로 비교해요.</p>
+        <p className="head-meta">월세: {ym(meta.rentPeriod.from)}~{ym(meta.rentPeriod.to)} 실제 신고된 계약 · 통학 시간: 공공데이터로 계산한 추정치</p>
       </section>
 
+      {/* 맨 위 세 장: 동네 이름과 두 숫자(통학 시간·월세)만 크게 */}
       {picks.length > 0 && (
-        <section className="picks" aria-label="한눈에 보기">
+        <section className="answers answers-3" aria-label="먼저 볼 만한 동네 세 곳">
           {picks.map((p) => {
             const d = byId[p.id];
             return (
-              <Link key={p.key} href={`/dong/${d.id}/?s=${school.slug}`} className="pick">
-                <span className="pick-title">{p.title}</span>
-                <span className="pick-dong">{d.dong}<small>{d.gu}</small></span>
-                <RouteBar legs={d.legs} showText={false} compact />
-                <span className="pick-nums num">
-                  <span><b>{d.min}</b>분</span>
-                  <span>월세 중간값 <b>{d.rent.p50}</b>만 원</span>
-                </span>
-                {p.track && (
-                  <span className="pick-track">
-                    <span className="pick-track-label">{p.track.label}</span>
-                    <span className="amen-track" aria-hidden="true">
-                      <i className="amen-mid" />
-                      <i className="amen-dot" style={{ left: `${Math.round(p.track.pos * 100)}%` }} />
-                    </span>
-                    <span className="pick-track-ends" aria-hidden="true"><span>{p.track.left}</span><span>{p.track.right}</span></span>
-                  </span>
-                )}
-                {p.note && <span className="pick-note">{p.note}</span>}
-              </Link>
+              <AnswerCard
+                key={p.key}
+                href={`/dong/${d.id}/?s=${school.slug}`}
+                title={p.title}
+                dong={d.dong}
+                gu={d.gu}
+                min={d.min}
+                walkOnly={d.legs.every((l) => l.m === 'walk')}
+                rent={d.rent.p50}
+                note={p.note}
+              />
             );
           })}
         </section>
@@ -76,7 +66,7 @@ export default async function SchoolPage({ params }) {
           <ul>
             {picks.map((p) => <li key={p.key}><b>{p.title}</b>: {p.rule}</li>)}
           </ul>
-          <p>원룸 거래가 30건 이상인 동네 가운데서, 세 장이 서로 겹치지 않게 골랐어요. 카드 안 막대의 점은 같은 조건의 동네들 가운데 이 동네가 어디쯤인지 보여 줘요(같은 값인 동네가 여럿이면 그 가운데쯤).</p>
+          <p>원룸 거래가 30건 이상인 동네 가운데서, 세 장이 서로 겹치지 않게 골랐어요.</p>
         </details>
       )}
 

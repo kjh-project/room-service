@@ -502,3 +502,47 @@ main { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem 4rem; }
 }
 .sample-row:hover { border-color: var(--brand); background: var(--control-hover); }
 .sample-body::after { content: '이 동네 보기 ›'; display: block; margin-top: .5rem; font-size: .88rem; font-weight: 700; color: var(--brand-ink); }
+
+/* ───── 답 카드 (2026-12-03): 동네 이름 + 통학 시간·월세 두 숫자만 크게 ───── */
+.answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .8rem; margin: 0; }
+.answers-3 { margin: .25rem 0 .4rem; }
+.answer {
+  display: flex; flex-direction: column; gap: .15rem;
+  padding: 1.1rem 1.25rem 1rem;
+  background: var(--control-bg);
+  border: 1.5px solid var(--control-border);
+  border-top: 4px solid var(--brand);
+  border-radius: 6px 6px 12px 12px;
+  box-shadow: var(--control-shadow);
+  color: var(--ink); text-decoration: none;
+}
+.answer:hover { border-color: var(--brand); background: var(--control-hover); }
+.answer-title { font-size: .9rem; font-weight: 700; color: var(--brand-ink); }
+.answer-dong { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; margin: .1rem 0 .55rem; }
+.answer-dong small { font-size: .9rem; font-weight: 500; color: var(--muted); margin-left: .45rem; letter-spacing: 0; }
+.answer-nums { display: flex; gap: 1.75rem; align-items: flex-start; }
+.answer-nums > span { display: flex; flex-direction: column; font-size: 1.1rem; font-weight: 600; line-height: 1.1; }
+.answer-num { white-space: nowrap; }
+.answer-nums b { display: inline; margin-right: .1rem; font-size: 2.6rem; font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
+.answer-nums small { margin-top: .4rem; font-size: .85rem; font-weight: 500; color: var(--muted); }
+.answer-note { margin-top: .7rem; font-size: .9rem; color: var(--muted); }
+.answer-go { margin-top: .75rem; font-size: .92rem; font-weight: 700; color: var(--brand-ink); }
+
+/* 첫 화면: 맨 위 띠 안에 예시 답 */
+.home-hero h1 { margin-bottom: .6rem; }
+.home-hero > p { font-size: 1.1rem; color: var(--ink); }
+.home-answer { margin-top: 1.75rem; }
+.home-answer-q { margin: 0 0 .6rem; font-size: 1rem; color: var(--ink); }
+.home-answer-more { margin: 1.1rem 0 0; font-weight: 700; }
+.home-answer-more a { color: var(--brand-ink); }
+.home-source { margin: 2.25rem 0 0; font-size: .85rem; color: var(--muted); }
+
+/* 학교 페이지 머리: 설명 한 줄 + 기준은 작게 한 줄 */
+.school-head > p:not(.crumb):not(.head-meta) { font-size: 1.1rem; color: var(--ink); }
+.school-head .head-meta { margin-top: .5rem; font-size: .85rem; color: var(--muted); }
+
+@media (max-width: 560px) {
+  .answer-dong { font-size: 1.5rem; }
+  .answer-nums { gap: 1.25rem; }
+  .answer-nums b { font-size: 2.2rem; }
+}

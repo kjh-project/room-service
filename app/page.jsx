@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { getSchools, getSchoolPage } from '@/lib/data';
-import { RouteBar } from '@/components/Route';
+import AnswerCard from '@/components/AnswerCard';
 import SchoolSearch from '@/components/SchoolSearch';
 
 export default function Home() {
@@ -12,32 +12,37 @@ export default function Home() {
 
   return (
     <>
+      {/* 맨 위에서 바로 "답"을 보여 줌: 동의대 학생 예시 두 동네 */}
       <section className="home-hero">
         <h1>자취방 보러 가기 전에,<br /> 동네부터</h1>
-        <p>
-          부산에 있는 대학교마다 동네별 통학 시간과 원룸 월세를 한 화면에 모았어요. 버스·지하철 경로는 공공데이터로 계산했고, 월세는 실제로 신고된 계약이에요.
-        </p>
+        <p>학교까지 몇 분 걸리는지, 원룸 월세는 얼마인지 동네별로 비교해요.</p>
+        {examples.length > 0 && (
+          <div className="home-answer">
+            <p className="home-answer-q">예를 들어 <b>{deu.school.name}</b> 학생이라면</p>
+            <div className="answers">
+              {examples.map(({ p, d }) => (
+                <AnswerCard
+                  key={p.key}
+                  href={`/dong/${d.id}/?s=${deu.school.slug}`}
+                  title={p.title}
+                  dong={d.dong}
+                  gu={d.gu}
+                  min={d.min}
+                  walkOnly={d.legs.every((l) => l.m === 'walk')}
+                  rent={d.rent.p50}
+                />
+              ))}
+            </div>
+            <p className="home-answer-more"><Link href="/school/deu/">{deu.school.name} 근처 동네 {deu.dongs.length}곳 전부 보기 ›</Link></p>
+          </div>
+        )}
       </section>
 
       <SchoolSearch schools={schools} />
 
-      {examples.length > 0 && (
-        <section className="home-sample" aria-labelledby="h-sample">
-          <h2 id="h-sample">{deu.school.name} 학생이라면</h2>
-          {examples.map(({ p, d }) => (
-            <Link key={p.key} href={`/dong/${d.id}/?s=${deu.school.slug}`} className="sample-row">
-              <span className="dong-min num"><b>{d.min}</b><span>분</span></span>
-              <span className="sample-body">
-                <span className="pick-title">{p.title}</span>
-                <span className="sample-dong">{d.dong} <small>{d.gu}</small></span>
-                <RouteBar legs={d.legs} />
-                <span className="rent-main num">원룸 월세 중간값 <strong>{d.rent.p50}만 원</strong></span>
-              </span>
-            </Link>
-          ))}
-          <p><Link href="/school/deu/">{deu.school.name} 근처 동네 전부 보기</Link></p>
-        </section>
-      )}
+      <p className="home-source">
+        월세는 국토교통부에 실제로 신고된 원룸 계약이고, 통학 시간은 버스·지하철 공공데이터로 계산한 추정치예요. <Link href="/method/">계산 방법</Link>
+      </p>
     </>
   );
 }
