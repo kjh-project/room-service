@@ -1,6 +1,6 @@
 import './globals.css';
 import Link from 'next/link';
-import { SITE_NAME, SITE_DESC, SITE_URL, CONTACT_EMAIL, SITE_VERIFICATION } from '@/lib/site';
+import { SITE_NAME, SITE_DESC, SITE_URL, CONTACT_EMAIL, BLOG_URL, SITE_VERIFICATION } from '@/lib/site';
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -43,7 +43,7 @@ export default function RootLayout({ children }) {
             교육부 대학교 주소기반 좌표정보 (모두 공공데이터포털)
           </p>
           <p>
-            문의: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> · <Link href="/about/">사이트 소개</Link>
+            문의: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> · <Link href="/about/">사이트 소개</Link> · <a href={BLOG_URL} target="_blank" rel="noopener noreferrer">블로그</a>
           </p>
         </footer>
       </body>

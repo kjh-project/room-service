@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { SITE_NAME, CONTACT_EMAIL } from '@/lib/site';
+import { SITE_NAME, CONTACT_EMAIL, BLOG_URL } from '@/lib/site';
 
 export const metadata = {
   title: '소개',
@@ -31,6 +31,12 @@ export default function About() {
       <p>
         개인이 운영하는 사이트예요. 동네 페이지의 &ldquo;자취 시작할 때 필요한 것&rdquo; 칸은 쿠팡 파트너스 링크라서,
         그 링크로 구매하면 이 사이트가 쿠팡에서 일정액의 수수료를 받아요. 월세와 통학 정보는 수수료와 관계없이 같은 규칙으로 계산해요.
+      </p>
+
+      <h2>블로그</h2>
+      <p>
+        학교마다 근처 동네를 통학 시간과 실거래 월세로 비교한 글을 네이버 블로그에 올려요.{' '}
+        <a href={BLOG_URL} target="_blank" rel="noopener noreferrer">자취동네 블로그</a>
       </p>
 
       <h2>문의</h2>
