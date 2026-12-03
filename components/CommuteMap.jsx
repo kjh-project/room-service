@@ -28,13 +28,15 @@ const SIZE = {
   side: { W: 640, H: 680, pad: 32 },
 };
 const Z_MAX = 8;
+const RINGS_KM = [2, 5, 10];
 
+// 통학 시간 색: 가까울수록 진한 초록, 멀수록 노랑 → 주황 → 빨강 (색이 서로 다르고, 밝기도 달라서 색 구별이 어려워도 순서가 보이게)
 export const TIME_BANDS = [
-  { max: 20, color: '#0b6b5a', label: '20분 안' },
-  { max: 30, color: '#3a9480', label: '30분 안' },
-  { max: 40, color: '#79b5a5', label: '40분 안' },
-  { max: 50, color: '#b2d4ca', label: '50분 안' },
-  { max: 60, color: '#dbe9e4', label: '60분 안' },
+  { max: 20, color: '#0a6b47', label: '20분 안' },
+  { max: 30, color: '#2f9e8f', label: '30분 안' },
+  { max: 40, color: '#e2b93b', label: '40분 안' },
+  { max: 50, color: '#ee8a3c', label: '50분 안' },
+  { max: 60, color: '#d1495b', label: '60분 안' },
 ];
 const bandOf = (min) => TIME_BANDS.find((b) => min <= b.max) ?? TIME_BANDS.at(-1);
 
@@ -195,7 +197,8 @@ export default function CommuteMap({ school, dongs, visible, highlight = [], foc
 
   // 이름 붙이기: 짚은 동네와 위 카드의 세 동네는 꼭, 그다음 가까운 동네부터 붙임.
   // 이름끼리, 그리고 다른 점과 겹치는 자리는 피하고, 네 방향 다 막히면 그 이름은 건너뜀
-  const boxes = [tag, [sx - 16, sy - 16, sx + 16, sy + 16]];
+  const ringLabels = RINGS_KM.map((km) => [km, sy - (km / 111) * s * z - 4]).filter(([, y]) => y > 12 && y < H);
+  const boxes = [tag, [sx - 16, sy - 16, sx + 16, sy + 16], ...ringLabels.map(([, y]) => [sx - 18, y - 11, sx + 18, y + 2])];
   const dotBoxes = inView
     .filter((d) => inside(...pos.get(d.id)))
     .map((d) => {
@@ -257,7 +260,11 @@ export default function CommuteMap({ school, dongs, visible, highlight = [], foc
           onClickCapture={onClickCapture}
           onDoubleClick={onDoubleClick}
         >
-          <rect width={W} height={H} fill="transparent" />
+          <rect width={W} height={H} className="map-bg" />
+          {/* 학교에서 직선거리 2·5·10km 동그라미: 거리 감을 잡게 (확대하면 같이 커짐) */}
+          <g className="map-rings" aria-hidden="true">
+            {RINGS_KM.map((km) => <circle key={km} cx={sx} cy={sy} r={(km / 111) * s * z} />)}
+          </g>
           {order.map((d) => {
             const [x, y] = pos.get(d.id);
             const on = visible.has(d.id);
@@ -287,6 +294,9 @@ export default function CommuteMap({ school, dongs, visible, highlight = [], foc
           </g>
           {/* 이름은 점들 위 맨 앞에 그려서 다른 점에 가리지 않게 */}
           <g className="map-labels" aria-hidden="true">
+            {ringLabels.map(([km, y]) => (
+              <text key={km} x={sx} y={y} textAnchor="middle" className="map-ring-label">{km}km</text>
+            ))}
             <rect x={tag[0]} y={tag[1]} width={tagW} height="28" rx="14" className="map-school-tag" />
             <text x={(tag[0] + tag[2]) / 2} y={tag[1] + 19} textAnchor="middle" className="map-school-name">{school.name}</text>
             {[...labels].map(([id, [x, y, anchor]]) => (

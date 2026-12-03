@@ -1,12 +1,15 @@
 :root {
-  /* 눈 편하게 (2026-12-03): 배경·카드의 흰빛과 글자 대비를 조금씩 낮춤 */
-  --bg: #f2f4f3;
-  --surface: #fbfcfb;
-  --ink: #24302c;
-  --muted: #4f5b56;
-  --rule: #dbe1de;
+  /* 색 (2026-12-03 "바다 안개"): 부산 바다 느낌의 푸른 회색 바탕. 너무 밝지 않게, 글자는 충분히 진하게 */
+  --bg: #e4eaee;
+  --surface: #eff3f5;
+  --ink: #202c34;
+  --muted: #46545c;
+  --rule: #cbd6dc;
   --brand: #0b6b5a;
   --brand-ink: #084c40;
+  --hero: #cfdde5;           /* 맨 위 띠 바탕 */
+  --line-strong: #b9c8d0;    /* 섹션 구분선 */
+  --panel-line: #c1ced5;     /* 읽기만 하는 상자 테두리 */
   --warn-bg: #fff6df;
   --warn-ink: #7a5300;
 
@@ -81,7 +84,7 @@ main { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem 4rem; }
   position: relative;
   margin-inline: calc(50% - 50vw);
   padding-inline: max(1.25rem, calc(50vw - var(--measure) / 2 + 1.25rem));
-  background: #e3ece8;
+  background: var(--hero);
   color: var(--ink);
 }
 .home-hero::after, .school-head::after {
@@ -133,7 +136,7 @@ main { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem 4rem; }
 }
 .school-list a:hover { border-color: var(--brand); color: var(--brand-ink); }
 
-.home-sample { margin: 1rem 0 0; padding-top: 1.5rem; border-top: 2px solid #cdd6d2; }
+.home-sample { margin: 1rem 0 0; padding-top: 1.5rem; border-top: 2px solid var(--line-strong); }
 .home-sample h2 { font-size: 1.3rem; letter-spacing: -0.02em; margin: 0 0 .5rem; }
 .sample-row {
   display: grid;
@@ -191,7 +194,7 @@ main { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem 4rem; }
 .map-dot.off circle { opacity: .18; }
 .map-dot:hover circle, .map-dot:focus circle { stroke: var(--ink); stroke-width: 2.5; }
 .map-labels { pointer-events: none; }
-.map-label { font-size: 13px; font-weight: 700; fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; font-family: var(--font); }
+.map-label { font-size: 13px; font-weight: 700; fill: var(--ink); paint-order: stroke; stroke: #f7f9fa; stroke-width: 4px; stroke-linejoin: round; font-family: var(--font); }
 .map-label.front { font-size: 15px; font-weight: 700; }
 .map-school rect { fill: #0f2b25; stroke: #fff; stroke-width: 2; }
 .map-school-halo { fill: #0f2b25; fill-opacity: .12; stroke: #0f2b25; stroke-opacity: .35; stroke-width: 1.5; }
@@ -302,7 +305,7 @@ main { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem 4rem; }
 .empty { padding: 2rem 0; color: var(--muted); }
 
 /* ───── 동네 페이지 ───── */
-.block { padding: 1.75rem 0 .5rem; border-top: 2px solid #cdd6d2; margin-top: 1.25rem; }
+.block { padding: 1.75rem 0 .5rem; border-top: 2px solid var(--line-strong); margin-top: 1.25rem; }
 .block > h2 { font-size: 1.3rem; letter-spacing: -0.02em; margin: 0 0 .8rem; }
 .muted { color: var(--muted); }
 .small { font-size: .82rem; }
@@ -448,10 +451,10 @@ main { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem 4rem; }
    누를 수 있는 것: 흰 바탕 + 진한 테두리 + 살짝 뜬 그림자 + 마우스를 올리면 초록 테두리·옅은 초록 바탕
    읽기만 하는 것: 바탕 없이 연한 테두리만 (페이지 바탕에 붙어 보이게) */
 :root {
-  --control-bg: #ffffff;
-  --control-border: #9faba6;
+  --control-bg: #fafcfd;
+  --control-border: #8fa2ab;
   --control-shadow: 0 1px 2px rgba(20, 32, 28, .12);
-  --control-hover: #eaf4f0;
+  --control-hover: #dfece9;
 }
 .school-list a, .pick, .filters select, .more, .starter a, .rooms a, .map-zoom button, .search input {
   background-color: var(--control-bg);
@@ -484,7 +487,7 @@ main { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem 4rem; }
 /* 읽기만 하는 상자: 흰 바탕을 빼서 버튼처럼 안 보이게 */
 .rent-hero, .amen-rows, .kind, .amen li, .note-box, .map {
   background: transparent;
-  border-color: #d3dbd7;
+  border-color: var(--panel-line);
   box-shadow: none;
 }
 
@@ -499,3 +502,69 @@ main { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem 4rem; }
 }
 .sample-row:hover { border-color: var(--brand); background: var(--control-hover); }
 .sample-body::after { content: '이 동네 보기 ›'; display: block; margin-top: .5rem; font-size: .88rem; font-weight: 700; color: var(--brand-ink); }
+
+/* ───── 답 카드 (2026-12-03): 동네 이름 + 통학 시간·월세 두 숫자만 크게 ───── */
+.answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .8rem; margin: 0; }
+.answers-3 { margin: .25rem 0 .4rem; }
+.answer {
+  display: flex; flex-direction: column; gap: .15rem;
+  padding: 1.1rem 1.25rem 1rem;
+  background: var(--control-bg);
+  border: 1.5px solid var(--control-border);
+  border-top: 4px solid var(--brand);
+  border-radius: 6px 6px 12px 12px;
+  box-shadow: var(--control-shadow);
+  color: var(--ink); text-decoration: none;
+}
+.answer:hover { border-color: var(--brand); background: var(--control-hover); }
+.answer-title { font-size: .9rem; font-weight: 700; color: var(--brand-ink); }
+.answer-dong { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; margin: .1rem 0 .55rem; }
+.answer-dong small { font-size: .9rem; font-weight: 500; color: var(--muted); margin-left: .45rem; letter-spacing: 0; }
+.answer-nums { display: flex; gap: 1.75rem; align-items: flex-start; }
+.answer-nums > span { display: flex; flex-direction: column; font-size: 1.1rem; font-weight: 600; line-height: 1.1; }
+.answer-num { white-space: nowrap; }
+.answer-nums b { display: inline; margin-right: .1rem; font-size: 2.6rem; font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
+.answer-nums small { margin-top: .4rem; font-size: .85rem; font-weight: 500; color: var(--muted); }
+.answer-note { margin-top: .7rem; font-size: .9rem; color: var(--muted); }
+.answer-go { margin-top: .75rem; font-size: .92rem; font-weight: 700; color: var(--brand-ink); }
+
+/* 첫 화면: 맨 위 띠 안에 예시 답 */
+.home-hero h1 { margin-bottom: .6rem; }
+.home-hero > p { font-size: 1.1rem; color: var(--ink); }
+.home-answer { margin-top: 1.75rem; }
+.home-answer-q { margin: 0 0 .6rem; font-size: 1rem; color: var(--ink); }
+.home-answer-more { margin: 1.1rem 0 0; font-weight: 700; }
+.home-answer-more a { color: var(--brand-ink); }
+.home-source { margin: 2.25rem 0 0; font-size: .85rem; color: var(--muted); }
+
+/* 학교 페이지 머리: 설명 한 줄 + 기준은 작게 한 줄 */
+.school-head > p:not(.crumb):not(.head-meta) { font-size: 1.1rem; color: var(--ink); }
+.school-head .head-meta { margin-top: .5rem; font-size: .85rem; color: var(--muted); }
+
+@media (max-width: 560px) {
+  .answer-dong { font-size: 1.5rem; }
+  .answer-nums { gap: 1.25rem; }
+  .answer-nums b { font-size: 2.2rem; }
+}
+
+/* 첫 화면 학교 목록: 학교마다 가장 가까운 동네 한 줄 답 */
+.school-rows { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(21rem, 1fr)); gap: .5rem; }
+.school-row {
+  display: grid; grid-template-columns: 1fr auto; grid-template-areas: "name go" "ans go"; align-items: center; gap: .15rem .75rem;
+  padding: .75rem 1rem;
+  background: var(--control-bg); border: 1.5px solid var(--control-border); border-radius: 10px; box-shadow: var(--control-shadow);
+  color: var(--ink); text-decoration: none;
+}
+.school-row:hover { border-color: var(--brand); background: var(--control-hover); }
+.school-row-name { grid-area: name; font-weight: 700; font-size: 1.05rem; }
+.school-row-ans { grid-area: ans; font-size: .9rem; color: var(--muted); }
+.school-row-ans b { color: var(--ink); font-weight: 700; }
+.school-row-nums { display: block; margin-top: .1rem; white-space: nowrap; }
+.school-row-nums b { font-size: 1.05rem; }
+.school-row-go { grid-area: go; font-size: 1.4rem; font-weight: 700; color: var(--brand-ink); }
+
+/* 지도 바탕: 페이지보다 밝은 종이색 + 학교 기준 거리 동그라미 (2026-12-03) */
+.map { background: #f7f9fa !important; border-color: var(--panel-line); }
+.map-bg { fill: #f7f9fa; }
+.map-rings circle { fill: none; stroke: #b9c8d0; stroke-width: 1; stroke-dasharray: 4 5; }
+.map-ring-label { font-size: 11px; font-weight: 600; fill: #7a8c95; font-family: var(--font); paint-order: stroke; stroke: #f7f9fa; stroke-width: 3px; }
