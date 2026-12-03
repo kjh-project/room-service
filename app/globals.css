@@ -1,7 +1,8 @@
 :root {
-  --bg: #f5f7f6;
-  --surface: #ffffff;
-  --ink: #15201c;
+  /* 눈 편하게 (2026-12-03): 배경·카드의 흰빛과 글자 대비를 조금씩 낮춤 */
+  --bg: #f2f4f3;
+  --surface: #fbfcfb;
+  --ink: #24302c;
   --muted: #4f5b56;
   --rule: #dbe1de;
   --brand: #0b6b5a;
@@ -30,7 +31,7 @@ body {
   color: var(--ink);
   font-family: var(--font);
   font-size: 1rem;
-  line-height: 1.6;
+  line-height: 1.7;
   word-break: keep-all;
   overflow-wrap: anywhere;
   overflow-x: clip; /* 머리 띠(화면 끝까지)가 가로 스크롤을 만들지 않게 */
@@ -55,7 +56,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visib
   align-items: baseline;
   justify-content: space-between;
 }
-.brand { display: inline-flex; align-items: center; gap: .5rem; font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
+.brand { display: inline-flex; align-items: center; gap: .5rem; font-weight: 700; font-size: 1.15rem; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
 .brand-mark { display: inline-flex; gap: 2px; width: 2.2rem; height: .55rem; border-radius: 3px; overflow: hidden; }
 .brand-mark i { display: block; height: 100%; }
 .brand-mark i:nth-child(1) { flex: 1; }
@@ -80,17 +81,17 @@ main { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem 4rem; }
   position: relative;
   margin-inline: calc(50% - 50vw);
   padding-inline: max(1.25rem, calc(50vw - var(--measure) / 2 + 1.25rem));
-  background: #0f2b25;
-  color: #fff;
+  background: #e3ece8;
+  color: var(--ink);
 }
 .home-hero::after, .school-head::after {
   content: '';
-  position: absolute; left: 0; right: 0; bottom: 0; height: 6px;
+  position: absolute; left: 0; right: 0; bottom: 0; height: 4px; opacity: .8;
   background: linear-gradient(90deg, var(--line-1) 0 25%, var(--line-2) 25% 50%, var(--line-3) 50% 75%, var(--line-4) 75% 100%);
 }
 .home-hero { padding-top: 3rem; padding-bottom: 2.6rem; margin-bottom: 2rem; }
-.home-hero h1 { font-size: clamp(2rem, 5.6vw, 3rem); line-height: 1.18; letter-spacing: -0.04em; margin: 0 0 1rem; font-weight: 800; max-width: 15em; }
-.home-hero p { color: rgba(255, 255, 255, .82); max-width: 34rem; margin: 0; font-size: 1.05rem; }
+.home-hero h1 { font-size: clamp(2rem, 5.6vw, 3rem); line-height: 1.18; letter-spacing: -0.04em; margin: 0 0 1rem; font-weight: 700; max-width: 15em; }
+.home-hero p { color: var(--muted); max-width: 34rem; margin: 0; font-size: 1.05rem; }
 
 .search { margin: 1.25rem 0 2.5rem; }
 .search-label { display: block; font-size: .85rem; color: var(--muted); margin-bottom: .35rem; }
@@ -100,7 +101,7 @@ main { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem 4rem; }
   font: inherit;
   font-size: 1.1rem;
   padding: .8rem 1rem;
-  border: 2px solid var(--ink);
+  border: 1.5px solid #9aa6a1;
   border-radius: 10px;
   background: var(--surface);
   color: var(--ink);
@@ -112,7 +113,7 @@ main { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem 4rem; }
   padding: 0 1.3rem;
   border: 0;
   border-radius: 10px;
-  background: var(--ink);
+  background: var(--brand);
   color: #fff;
   cursor: pointer;
 }
@@ -132,7 +133,7 @@ main { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem 4rem; }
 }
 .school-list a:hover { border-color: var(--brand); color: var(--brand-ink); }
 
-.home-sample { margin: 1rem 0 0; padding-top: 1.5rem; border-top: 2px solid var(--ink); }
+.home-sample { margin: 1rem 0 0; padding-top: 1.5rem; border-top: 2px solid #cdd6d2; }
 .home-sample h2 { font-size: 1.3rem; letter-spacing: -0.02em; margin: 0 0 .5rem; }
 .sample-row {
   display: grid;
@@ -145,17 +146,17 @@ main { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem 4rem; }
 }
 .sample-row:hover .sample-dong { color: var(--brand-ink); }
 .sample-body { display: block; }
-.sample-dong { display: block; font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; margin: .1rem 0 .5rem; }
+.sample-dong { display: block; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; margin: .1rem 0 .5rem; }
 .sample-dong small, .pick-dong small { font-size: .85rem; font-weight: 500; color: var(--muted); margin-left: .4rem; }
 .home-sample > p { margin: 1rem 0 0; font-weight: 700; }
 
 /* ───── 학교 페이지 머리 ───── */
 .school-head { padding-top: 2rem; padding-bottom: 2.1rem; margin-bottom: 1.75rem; }
-.school-head h1 { font-size: clamp(1.7rem, 4.6vw, 2.4rem); line-height: 1.25; letter-spacing: -0.03em; margin: 0 0 .5rem; font-weight: 800; }
-.school-head p { margin: 0; color: rgba(255, 255, 255, .82); max-width: 40rem; }
+.school-head h1 { font-size: clamp(1.7rem, 4.6vw, 2.4rem); line-height: 1.25; letter-spacing: -0.03em; margin: 0 0 .5rem; font-weight: 700; }
+.school-head p { margin: 0; color: var(--muted); max-width: 40rem; }
 .school-head .crumb { margin: 0 0 .6rem; font-size: .9rem; }
-.school-head .crumb a { color: rgba(255, 255, 255, .72); }
-.h1-sub { font-size: 1rem; font-weight: 500; color: rgba(255, 255, 255, .72); margin-left: .6rem; letter-spacing: 0; }
+.school-head .crumb a { color: var(--brand-ink); }
+.h1-sub { font-size: 1rem; font-weight: 500; color: var(--muted); margin-left: .6rem; letter-spacing: 0; }
 
 /* ───── 한눈에 보기 ───── */
 .picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .75rem; margin: .5rem 0 0; }
@@ -166,14 +167,14 @@ main { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem 4rem; }
   padding: 1rem 1.1rem 1.1rem;
   background: var(--surface);
   border: 1px solid var(--rule);
-  border-top: 4px solid var(--ink);
+  border-top: 3px solid var(--brand);
   border-radius: 4px 4px 10px 10px;
   color: inherit;
   text-decoration: none;
 }
 .pick:hover { border-color: var(--brand); border-top-color: var(--brand); }
 .pick-title { font-size: .85rem; font-weight: 700; color: var(--brand-ink); }
-.pick-dong { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
+.pick-dong { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; }
 .pick-nums { display: flex; gap: 1rem; font-size: .9rem; color: var(--muted); }
 .pick-nums b { font-size: 1.2rem; color: var(--ink); }
 .pick-rule { font-size: .8rem; color: var(--muted); }
@@ -191,11 +192,11 @@ main { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem 4rem; }
 .map-dot:hover circle, .map-dot:focus circle { stroke: var(--ink); stroke-width: 2.5; }
 .map-labels { pointer-events: none; }
 .map-label { font-size: 13px; font-weight: 700; fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; font-family: var(--font); }
-.map-label.front { font-size: 15px; font-weight: 800; }
+.map-label.front { font-size: 15px; font-weight: 700; }
 .map-school rect { fill: #0f2b25; stroke: #fff; stroke-width: 2; }
 .map-school-halo { fill: #0f2b25; fill-opacity: .12; stroke: #0f2b25; stroke-opacity: .35; stroke-width: 1.5; }
 .map-school-tag { fill: #0f2b25; }
-.map-school-name { font-size: 14px; font-weight: 800; fill: #fff; font-family: var(--font); }
+.map-school-name { font-size: 14px; font-weight: 700; fill: #fff; font-family: var(--font); }
 .map-zoom { position: absolute; top: .4rem; right: .4rem; display: flex; gap: .3rem; }
 .map-zoom button {
   font: inherit; font-size: 1.15rem; font-weight: 700; line-height: 1;
@@ -269,7 +270,7 @@ main { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem 4rem; }
   border-bottom: 1px solid var(--rule);
 }
 .dong-min { line-height: 1; }
-.dong-min b { display: block; font-size: 2.3rem; font-weight: 800; letter-spacing: -0.04em; }
+.dong-min b { display: block; font-size: 2.3rem; font-weight: 700; letter-spacing: -0.04em; }
 .dong-min span { font-size: .8rem; color: var(--muted); }
 .dong-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: .1rem .5rem; margin: 0 0 .5rem; }
 .dong-title h2, .dong-title h3 { font-size: 1.25rem; margin: 0; letter-spacing: -0.02em; }
@@ -292,7 +293,7 @@ main { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem 4rem; }
 
 .rent { margin: 0; }
 .rent-main { font-size: 1.05rem; margin: 0 0 .2rem; }
-.rent-main strong { font-weight: 800; }
+.rent-main strong { font-weight: 700; }
 .rent-kinds { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; margin: 0; font-size: .88rem; color: var(--muted); }
 .rent-none { color: var(--muted); font-size: .92rem; margin: 0; }
 .low { display: inline-block; margin-top: .45rem; font-size: .8rem; background: var(--warn-bg); color: var(--warn-ink); padding: .15rem .5rem; border-radius: 4px; }
@@ -301,7 +302,7 @@ main { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem 4rem; }
 .empty { padding: 2rem 0; color: var(--muted); }
 
 /* ───── 동네 페이지 ───── */
-.block { padding: 1.75rem 0 .5rem; border-top: 2px solid var(--ink); margin-top: 1.25rem; }
+.block { padding: 1.75rem 0 .5rem; border-top: 2px solid #cdd6d2; margin-top: 1.25rem; }
 .block > h2 { font-size: 1.3rem; letter-spacing: -0.02em; margin: 0 0 .8rem; }
 .muted { color: var(--muted); }
 .small { font-size: .82rem; }
@@ -320,7 +321,7 @@ main { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem 4rem; }
 .kind b { font-size: 1.3rem; }
 .amen { list-style: none; padding: 0; margin: 0 0 .6rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
 .amen li { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: .7rem .8rem; display: flex; flex-direction: column; }
-.amen b { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.03em; }
+.amen b { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.03em; }
 .amen span { font-size: .85rem; color: var(--muted); }
 
 /* ───── 계산 방법 ───── */
@@ -367,8 +368,8 @@ main { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem 4rem; }
 .amen .lv-few { background: #f7ece4; color: #8a4a1c; }
 
 /* 학교 페이지에서 들어온 동네: 보고 있던 학교를 맨 위에 */
-.my-school-note { margin-top: .9rem !important; padding: .55rem .85rem; background: rgba(255, 255, 255, .12); color: #fff !important; border-radius: 8px; display: inline-block; }
-.my-school-note a { margin-left: .3rem; color: #a9e3cf; }
+.my-school-note { margin-top: .9rem !important; padding: .55rem .85rem; background: rgba(255, 255, 255, .7); color: var(--ink) !important; border-radius: 8px; display: inline-block; }
+.my-school-note a { margin-left: .3rem; color: var(--brand-ink); }
 .dong.mine { background: #f0f7f4; border-radius: 10px; }
 .mine-tag { font-style: normal; font-size: .78rem; font-weight: 600; color: var(--brand-ink); background: #e3f1ec; padding: .1rem .45rem; border-radius: 999px; margin-left: .4rem; }
 
@@ -382,10 +383,10 @@ main { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem 4rem; }
 /* 동네 페이지 원룸 월세: 중간값 하나를 크게, 그래프는 "보통" 범위만 진하게, 방 종류는 표로 */
 .rent-hero { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 1.25rem 1.25rem .9rem; }
 .rent-big { margin: 0; font-size: 1.25rem; font-weight: 700; line-height: 1; }
-.rent-big b { font-size: 3.4rem; font-weight: 800; letter-spacing: -0.04em; margin-right: .15rem; }
+.rent-big b { font-size: 3.4rem; font-weight: 700; letter-spacing: -0.04em; margin-right: .15rem; }
 .rent-big-label { margin: .35rem 0 .9rem; font-size: .9rem; color: var(--muted); }
 .rent-sub { margin: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; font-size: .98rem; }
-.rent-sub b { font-weight: 800; }
+.rent-sub b { font-weight: 700; }
 .rent-period { margin: .35rem 0 0; font-size: .82rem; color: var(--muted); }
 .hist-col .hist-bar { background: #c8dcd5; }
 .hist-col.on .hist-bar { background: var(--brand); }
@@ -395,7 +396,7 @@ main { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem 4rem; }
 .kinds-table th, .kinds-table td { text-align: left; padding: .55rem .5rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
 .kinds-table thead th { font-size: .88rem; color: var(--ink); border-bottom: 2px solid var(--ink); }
 .kinds-table tbody th { font-weight: 500; color: var(--muted); white-space: nowrap; width: 9.5rem; }
-.kinds-table tbody tr:first-child td { font-weight: 800; }
+.kinds-table tbody tr:first-child td { font-weight: 700; }
 @media (max-width: 560px) {
   .kinds-table { font-size: .88rem; }
   .kinds-table tbody th { width: auto; white-space: normal; }
