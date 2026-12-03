@@ -194,7 +194,7 @@ main { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem 4rem; }
 .map-dot.off circle { opacity: .18; }
 .map-dot:hover circle, .map-dot:focus circle { stroke: var(--ink); stroke-width: 2.5; }
 .map-labels { pointer-events: none; }
-.map-label { font-size: 13px; font-weight: 700; fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; font-family: var(--font); }
+.map-label { font-size: 13px; font-weight: 700; fill: var(--ink); paint-order: stroke; stroke: #f7f9fa; stroke-width: 4px; stroke-linejoin: round; font-family: var(--font); }
 .map-label.front { font-size: 15px; font-weight: 700; }
 .map-school rect { fill: #0f2b25; stroke: #fff; stroke-width: 2; }
 .map-school-halo { fill: #0f2b25; fill-opacity: .12; stroke: #0f2b25; stroke-opacity: .35; stroke-width: 1.5; }
@@ -562,3 +562,9 @@ main { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem 4rem; }
 .school-row-nums { display: block; margin-top: .1rem; white-space: nowrap; }
 .school-row-nums b { font-size: 1.05rem; }
 .school-row-go { grid-area: go; font-size: 1.4rem; font-weight: 700; color: var(--brand-ink); }
+
+/* 지도 바탕: 페이지보다 밝은 종이색 + 학교 기준 거리 동그라미 (2026-12-03) */
+.map { background: #f7f9fa !important; border-color: var(--panel-line); }
+.map-bg { fill: #f7f9fa; }
+.map-rings circle { fill: none; stroke: #b9c8d0; stroke-width: 1; stroke-dasharray: 4 5; }
+.map-ring-label { font-size: 11px; font-weight: 600; fill: #7a8c95; font-family: var(--font); paint-order: stroke; stroke: #f7f9fa; stroke-width: 3px; }
