@@ -169,18 +169,33 @@ export default function CommuteMap({ school, dongs, visible, highlight = [], foc
   const ox = (W - (maxX - minX) * s) / 2, oy = (H - (maxY - minY) * s) / 2;
   const { z, tx, ty } = view;
   const P = (lat, lng) => [(ox + ((lng - school.lng) * k - minX) * s) * z + tx, (oy + (-(lat - school.lat) - minY) * s) * z + ty];
-  // 점 크기: 거래 수에 따라, 확대하면 조금만 커짐 (점끼리 벌어져야 보기 쉬워서)
+  // 점 크기: 모두 같게(위 카드의 세 동네만 조금 크게), 확대하면 조금만 커짐 (점끼리 벌어져야 보기 쉬워서)
   const grow = Math.pow(z, 0.35);
-  const r = (d) => ((mode === 'narrow' ? 3 : 4) + Math.min(mode === 'narrow' ? 7 : 10, Math.sqrt(d.rent?.count ?? 0) / 3)) * grow;
-  const [sx, sy] = P(school.lat, school.lng);
   const hl = new Set(highlight);
+  const r = (d) => ((mode === 'narrow' ? 5 : 6) + (hl.has(d.id) ? 2 : 0)) * grow;
+  const [sx, sy] = P(school.lat, school.lng);
+  // 학교 이름표: 어두운 바탕에 흰 글씨. 위·아래·오른쪽·왼쪽 중 가까운 동네 점을 가장 적게 가리는 자리에
+  const tagW = school.name.length * 15 + 22;
+  const tagSpots = [
+    [sx - tagW / 2, sy - 52, sx + tagW / 2, sy - 24],
+    [sx - tagW / 2, sy + 24, sx + tagW / 2, sy + 52],
+    [sx + 26, sy - 14, sx + 26 + tagW, sy + 14],
+    [sx - 26 - tagW, sy - 14, sx - 26, sy + 14],
+  ];
+  const tagCost = (b) =>
+    (b[0] < 0 || b[2] > W || b[1] < 0 || b[3] > H ? 100 : 0) +
+    pts.filter((d) => visible.has(d.id)).filter((d) => {
+      const [x, y] = P(d.lat, d.lng);
+      return x > b[0] - 8 && x < b[2] + 8 && y > b[1] - 8 && y < b[3] + 8;
+    }).length;
+  const tag = tagSpots.reduce((best, b) => (tagCost(b) < tagCost(best) ? b : best));
   const inside = (x, y) => x > -20 && x < W + 20 && y > -20 && y < H + 20;
   const pos = new Map(pts.map((d) => [d.id, P(d.lat, d.lng)]));
   const byId = new Map(pts.map((d) => [d.id, d]));
 
   // 이름 붙이기: 짚은 동네와 위 카드의 세 동네는 꼭, 그다음 가까운 동네부터 붙임.
   // 이름끼리, 그리고 다른 점과 겹치는 자리는 피하고, 네 방향 다 막히면 그 이름은 건너뜀
-  const boxes = [[sx + 10, sy - 26, sx + 14 + school.name.length * 14, sy - 4], [sx - 13, sy - 13, sx + 13, sy + 13]];
+  const boxes = [tag, [sx - 16, sy - 16, sx + 16, sy + 16]];
   const dotBoxes = inView
     .filter((d) => inside(...pos.get(d.id)))
     .map((d) => {
@@ -189,8 +204,8 @@ export default function CommuteMap({ school, dongs, visible, highlight = [], foc
       return [d.id, [x - rr, y - rr, x + rr, y + rr]];
     });
   const must = [...new Set([hover, focusId, ...highlight].filter(Boolean))];
-  // 처음 화면은 가까운 동네 4곳까지만 더, 확대하면 더 많이 (자리가 있을 때만)
-  const cap = z < 1.4 ? 4 : Math.round(6 * z);
+  // 처음 화면은 위 카드의 세 동네만, 확대하면 가까운 동네부터 더 (자리가 있을 때만)
+  const cap = z < 1.4 ? 0 : Math.round(5 * z);
   const extra = [...inView].sort((a, b) => a.min - b.min).map((d) => d.id);
   const labels = new Map(); // id → [x, y, anchor]
   let extraCount = 0;
@@ -245,8 +260,9 @@ export default function CommuteMap({ school, dongs, visible, highlight = [], foc
           <rect width={W} height={H} fill="transparent" />
           {order.map((d) => {
             const [x, y] = pos.get(d.id);
-            if (!inside(x, y)) return null;
             const on = visible.has(d.id);
+            // 조건에 안 맞는 동네는 아예 안 그림 (흐리게 남겨 두면 복잡해 보여서)
+            if (!inside(x, y) || (!on && !front.has(d.id))) return null;
             const strong = hl.has(d.id) || front.has(d.id);
             return (
               <Link
@@ -266,11 +282,13 @@ export default function CommuteMap({ school, dongs, visible, highlight = [], foc
             );
           })}
           <g className="map-school" aria-hidden="true">
-            <rect x={sx - 9} y={sy - 9} width="18" height="18" rx="3" transform={`rotate(45 ${sx} ${sy})`} />
+            <circle cx={sx} cy={sy} r="22" className="map-school-halo" />
+            <rect x={sx - 10} y={sy - 10} width="20" height="20" rx="3" transform={`rotate(45 ${sx} ${sy})`} />
           </g>
           {/* 이름은 점들 위 맨 앞에 그려서 다른 점에 가리지 않게 */}
           <g className="map-labels" aria-hidden="true">
-            <text x={sx + 14} y={sy - 10} className="map-school-name">{school.name}</text>
+            <rect x={tag[0]} y={tag[1]} width={tagW} height="28" rx="14" className="map-school-tag" />
+            <text x={(tag[0] + tag[2]) / 2} y={tag[1] + 19} textAnchor="middle" className="map-school-name">{school.name}</text>
             {[...labels].map(([id, [x, y, anchor]]) => (
               <text key={id} x={x} y={y} textAnchor={anchor} className={`map-label${front.has(id) ? ' front' : ''}`}>
                 {byId.get(id).dong}
@@ -290,10 +308,7 @@ export default function CommuteMap({ school, dongs, visible, highlight = [], foc
           {TIME_BANDS.map((b) => <li key={b.max}><i style={{ background: b.color }} />{b.label}</li>)}
         </ul>
         <span>
-          점 크기는 원룸 거래 수예요. 점을 누르면 그 동네를 자세히 볼 수 있어요. 위치는 실제 방향과 거리 그대로예요.{' '}
-          {mode === 'side'
-            ? '휠이나 + 버튼으로 확대하고, 끌어서 옮길 수 있어요. 확대할수록 동네 이름이 더 보여요.'
-            : '+ 버튼으로 확대하고, 확대한 뒤에는 끌어서 옮길 수 있어요. 확대할수록 동네 이름이 더 보여요.'}
+          {mode === 'side' ? '휠이나 + 버튼으로 확대하면 동네 이름이 더 보여요.' : '+ 버튼으로 확대하면 동네 이름이 더 보여요.'} 점을 누르면 그 동네로 가요.
         </span>
       </figcaption>
     </figure>

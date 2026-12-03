@@ -192,8 +192,10 @@ main { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem 4rem; }
 .map-labels { pointer-events: none; }
 .map-label { font-size: 13px; font-weight: 700; fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; font-family: var(--font); }
 .map-label.front { font-size: 15px; font-weight: 800; }
-.map-school rect { fill: var(--ink); }
-.map-school-name { font-size: 14px; font-weight: 800; fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; font-family: var(--font); }
+.map-school rect { fill: #0f2b25; stroke: #fff; stroke-width: 2; }
+.map-school-halo { fill: #0f2b25; fill-opacity: .12; stroke: #0f2b25; stroke-opacity: .35; stroke-width: 1.5; }
+.map-school-tag { fill: #0f2b25; }
+.map-school-name { font-size: 14px; font-weight: 800; fill: #fff; font-family: var(--font); }
 .map-zoom { position: absolute; top: .4rem; right: .4rem; display: flex; gap: .3rem; }
 .map-zoom button {
   font: inherit; font-size: 1.15rem; font-weight: 700; line-height: 1;
