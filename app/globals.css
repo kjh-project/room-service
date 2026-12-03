@@ -1,12 +1,15 @@
 :root {
-  /* 눈 편하게 (2026-12-03): 배경·카드의 흰빛과 글자 대비를 조금씩 낮춤 */
-  --bg: #f2f4f3;
-  --surface: #fbfcfb;
-  --ink: #24302c;
-  --muted: #4f5b56;
-  --rule: #dbe1de;
+  /* 색 (2026-12-03 "바다 안개"): 부산 바다 느낌의 푸른 회색 바탕. 너무 밝지 않게, 글자는 충분히 진하게 */
+  --bg: #e4eaee;
+  --surface: #eff3f5;
+  --ink: #202c34;
+  --muted: #46545c;
+  --rule: #cbd6dc;
   --brand: #0b6b5a;
   --brand-ink: #084c40;
+  --hero: #cfdde5;           /* 맨 위 띠 바탕 */
+  --line-strong: #b9c8d0;    /* 섹션 구분선 */
+  --panel-line: #c1ced5;     /* 읽기만 하는 상자 테두리 */
   --warn-bg: #fff6df;
   --warn-ink: #7a5300;
 
@@ -81,7 +84,7 @@ main { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem 4rem; }
   position: relative;
   margin-inline: calc(50% - 50vw);
   padding-inline: max(1.25rem, calc(50vw - var(--measure) / 2 + 1.25rem));
-  background: #e3ece8;
+  background: var(--hero);
   color: var(--ink);
 }
 .home-hero::after, .school-head::after {
@@ -133,7 +136,7 @@ main { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem 4rem; }
 }
 .school-list a:hover { border-color: var(--brand); color: var(--brand-ink); }
 
-.home-sample { margin: 1rem 0 0; padding-top: 1.5rem; border-top: 2px solid #cdd6d2; }
+.home-sample { margin: 1rem 0 0; padding-top: 1.5rem; border-top: 2px solid var(--line-strong); }
 .home-sample h2 { font-size: 1.3rem; letter-spacing: -0.02em; margin: 0 0 .5rem; }
 .sample-row {
   display: grid;
@@ -302,7 +305,7 @@ main { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem 4rem; }
 .empty { padding: 2rem 0; color: var(--muted); }
 
 /* ───── 동네 페이지 ───── */
-.block { padding: 1.75rem 0 .5rem; border-top: 2px solid #cdd6d2; margin-top: 1.25rem; }
+.block { padding: 1.75rem 0 .5rem; border-top: 2px solid var(--line-strong); margin-top: 1.25rem; }
 .block > h2 { font-size: 1.3rem; letter-spacing: -0.02em; margin: 0 0 .8rem; }
 .muted { color: var(--muted); }
 .small { font-size: .82rem; }
@@ -448,10 +451,10 @@ main { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem 4rem; }
    누를 수 있는 것: 흰 바탕 + 진한 테두리 + 살짝 뜬 그림자 + 마우스를 올리면 초록 테두리·옅은 초록 바탕
    읽기만 하는 것: 바탕 없이 연한 테두리만 (페이지 바탕에 붙어 보이게) */
 :root {
-  --control-bg: #ffffff;
-  --control-border: #9faba6;
+  --control-bg: #fafcfd;
+  --control-border: #8fa2ab;
   --control-shadow: 0 1px 2px rgba(20, 32, 28, .12);
-  --control-hover: #eaf4f0;
+  --control-hover: #dfece9;
 }
 .school-list a, .pick, .filters select, .more, .starter a, .rooms a, .map-zoom button, .search input {
   background-color: var(--control-bg);
@@ -484,7 +487,7 @@ main { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem 4rem; }
 /* 읽기만 하는 상자: 흰 바탕을 빼서 버튼처럼 안 보이게 */
 .rent-hero, .amen-rows, .kind, .amen li, .note-box, .map {
   background: transparent;
-  border-color: #d3dbd7;
+  border-color: var(--panel-line);
   box-shadow: none;
 }
 
