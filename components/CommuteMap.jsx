@@ -29,12 +29,13 @@ const SIZE = {
 };
 const Z_MAX = 8;
 
+// 통학 시간 색: 가까울수록 진한 초록, 멀수록 노랑 → 주황 → 빨강 (색이 서로 다르고, 밝기도 달라서 색 구별이 어려워도 순서가 보이게)
 export const TIME_BANDS = [
-  { max: 20, color: '#0b6b5a', label: '20분 안' },
-  { max: 30, color: '#3a9480', label: '30분 안' },
-  { max: 40, color: '#79b5a5', label: '40분 안' },
-  { max: 50, color: '#b2d4ca', label: '50분 안' },
-  { max: 60, color: '#dbe9e4', label: '60분 안' },
+  { max: 20, color: '#0a6b47', label: '20분 안' },
+  { max: 30, color: '#2f9e8f', label: '30분 안' },
+  { max: 40, color: '#e2b93b', label: '40분 안' },
+  { max: 50, color: '#ee8a3c', label: '50분 안' },
+  { max: 60, color: '#d1495b', label: '60분 안' },
 ];
 const bandOf = (min) => TIME_BANDS.find((b) => min <= b.max) ?? TIME_BANDS.at(-1);
 
