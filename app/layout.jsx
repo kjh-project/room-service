@@ -1,6 +1,7 @@
 import './globals.css';
 import Link from 'next/link';
 import { SITE_NAME, SITE_DESC, SITE_URL, CONTACT_EMAIL, BLOG_URL, SITE_VERIFICATION } from '@/lib/site';
+import { NOTRACK_SCRIPT } from '@/lib/notrack';
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -20,6 +21,8 @@ export default function RootLayout({ children }) {
   return (
     <html lang="ko">
       <head>
+        {/* 운영자 브라우저의 방문은 통계에서 빼기 (/me/ 에서 켬) */}
+        <script dangerouslySetInnerHTML={{ __html: NOTRACK_SCRIPT }} />
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css" />
       </head>
       <body>
