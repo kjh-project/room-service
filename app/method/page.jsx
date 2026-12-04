@@ -1,6 +1,6 @@
 import { getMeta } from '@/lib/data';
 
-export const metadata = { title: '계산 방법', description: '통학 시간과 원룸 월세를 어떤 데이터로 어떻게 계산했는지 정리했어요.' };
+export const metadata = { title: '계산 방법', alternates: { canonical: '/method/' }, description: '통학 시간과 원룸 월세를 어떤 데이터로 어떻게 계산했는지 정리했어요.' };
 
 const ym = (s) => `${s.slice(0, 4)}년 ${Number(s.slice(4))}월`;
 

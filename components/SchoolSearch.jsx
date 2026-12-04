@@ -1,4 +1,5 @@
 'use client';
+import { schoolShort } from '@/lib/schoolShort';
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
@@ -35,7 +36,7 @@ export default function SchoolSearch({ schools, answers = {} }) {
   const found = useMemo(() => {
     const n = norm(q);
     if (!n) return schools;
-    return schools.filter((s) => norm(s.name).includes(n) || s.slug.includes(n) || s.name.includes(q.trim()));
+    return schools.filter((s) => norm(s.name).includes(n) || norm(schoolShort(s.name)).includes(n) || s.slug.includes(n) || s.name.includes(q.trim()));
   }, [q, schools]);
 
   const univ = found.filter((s) => s.kind !== '전문대학');

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import SchoolExplorer from '@/components/SchoolExplorer';
 import AnswerCard from '@/components/AnswerCard';
 import { getSchools, getSchoolPage, getMeta, MAX_MINUTES } from '@/lib/data';
+import { schoolShort } from '@/lib/schoolShort';
 
 export function generateStaticParams() {
   return getSchools().map((s) => ({ slug: s.slug }));
@@ -16,9 +17,19 @@ export async function generateMetadata({ params }) {
   const page = getSchoolPage(slug);
   if (!page) return {};
   const n = page.school.name;
+  const short = schoolShort(n);
+  const full = n.replace(/\s*\((.*?)\)/, ' $1');
+  const both = short === n ? n : `${full}(${short})`;
+  const pick = page.picks?.find((x) => x.key === 'nearest');
+  const d = pick && page.dongs.find((x) => x.id === pick.id);
+  const eun = (w) => { const c = w.charCodeAt(w.length - 1) - 0xac00; return c >= 0 && c <= 11171 && c % 28 ? '은' : '는'; };
+  const near = d
+    ? ` 가장 가까운 ${d.dong}${eun(d.dong)} ${d.legs.every((l) => l.m === 'walk') ? '걸어서 ' : ''}약 ${d.min}분, 원룸 월세 중간값 ${d.rent.p50}만 원이에요.`
+    : '';
   return {
-    title: `${n} 근처 자취방 동네 비교`,
-    description: `${n}까지 통학 시간과 원룸 월세 실거래가를 동네별로 비교해요. 가장 가까운 동네, 월세가 낮은 동네를 한눈에 봐요.`,
+    title: `${short} 자취방 동네 비교: 원룸 월세·통학 시간`,
+    description: `${both} 근처 자취방, 어느 동네가 좋을까요?${near} 학교까지 ${MAX_MINUTES}분 안 동네 ${page.dongs.length}곳의 원룸 월세 실거래가와 통학 시간을 비교해요.`,
+    alternates: { canonical: `/school/${slug}/` },
   };
 }
 
@@ -35,7 +46,7 @@ export default async function SchoolPage({ params }) {
       <section className="school-head">
         <p className="crumb"><Link href="/">학교 바꾸기</Link></p>
         <h1>{school.name} 근처, 어느 동네에 살까</h1>
-        <p>학교까지 {MAX_MINUTES}분 안 동네 {dongs.length}곳을 통학 시간과 원룸 월세로 비교해요.</p>
+        <p>{schoolShort(school.name)} 자취방 구할 때, 학교까지 {MAX_MINUTES}분 안 동네 {dongs.length}곳을 통학 시간과 원룸 월세로 비교해요.</p>
         <p className="head-meta">월세: {ym(meta.rentPeriod.from)}~{ym(meta.rentPeriod.to)} 실제 신고된 계약 · 통학 시간: 공공데이터로 계산한 추정치</p>
       </section>
 

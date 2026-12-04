@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { getDongs } from '@/lib/data';
 
-export const metadata = { title: '부산 동네 전체', description: '부산 동네별 원룸 월세와 대학교까지 통학 시간을 볼 수 있어요.' };
+export const metadata = { title: '부산 동네 전체', alternates: { canonical: '/dong/' }, description: '부산 동네별 원룸 월세와 대학교까지 통학 시간을 볼 수 있어요.' };
 
 export default function DongIndex() {
   const byGu = {};
