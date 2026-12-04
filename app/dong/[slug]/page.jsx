@@ -18,10 +18,13 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const p = getDongPage(slug);
   if (!p) return {};
-  const { dong } = p;
+  const { dong, rent } = p;
   return {
     title: `${dong.gu} ${dong.dong} 원룸 월세·통학 시간`,
-    description: `부산 ${dong.gu} ${dong.dong}의 원룸 월세 실거래가와 부산 지역 대학교까지 통학 시간을 정리했어요.`,
+    description: rent && rent.count >= 5
+      ? `부산 ${dong.gu} ${dong.dong} 원룸 월세 중간값 ${rent.p50}만 원(실거래 ${rent.count.toLocaleString('ko-KR')}건). 원룸 월세 실거래가와 부산 지역 대학교까지 통학 시간을 정리했어요.`
+      : `부산 ${dong.gu} ${dong.dong}의 원룸 월세 실거래가와 부산 지역 대학교까지 통학 시간을 정리했어요.`,
+    alternates: { canonical: `/dong/${slug}/` },
   };
 }
 

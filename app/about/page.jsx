@@ -3,6 +3,7 @@ import { SITE_NAME, CONTACT_EMAIL, BLOG_URL } from '@/lib/site';
 
 export const metadata = {
   title: '소개',
+  alternates: { canonical: '/about/' },
   description: `${SITE_NAME}는 부산 대학생이 학교 근처에서 살 동네를 고를 수 있도록 원룸 월세 실거래가와 통학 시간을 동네별로 정리한 사이트예요.`,
 };
 

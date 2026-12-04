@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { getSchools, getSchoolPage } from '@/lib/data';
 import SchoolSearch from '@/components/SchoolSearch';
 
+export const metadata = { alternates: { canonical: '/' } };
+
 export default function Home() {
   const schools = getSchools().sort((a, b) => a.name.localeCompare(b.name, 'ko'));
 

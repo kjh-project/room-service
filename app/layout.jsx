@@ -7,8 +7,8 @@ export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: `${SITE_NAME} — 부산 대학생 자취방 동네 비교`, template: `%s — ${SITE_NAME}` },
   description: SITE_DESC,
-  openGraph: { type: 'website', siteName: SITE_NAME, locale: 'ko_KR', images: [{ url: '/og.png', width: 1200, height: 630, alt: `${SITE_NAME}: 자취방 보러 가기 전에, 동네부터` }] },
-  twitter: { card: 'summary_large_image', images: ['/og.png'] },
+  openGraph: { type: 'website', siteName: SITE_NAME, locale: 'ko_KR', images: [{ url: '/og.png?v=2', width: 1200, height: 630, alt: `${SITE_NAME}: 자취방 보러 가기 전에, 동네부터` }] },
+  twitter: { card: 'summary_large_image', images: ['/og.png?v=2'] },
   verification: {
     ...(SITE_VERIFICATION.google && { google: SITE_VERIFICATION.google }),
     ...(SITE_VERIFICATION.naver && { other: { 'naver-site-verification': SITE_VERIFICATION.naver } }),
