@@ -16,7 +16,7 @@ function SchoolRow({ s, a }) {
         <span className="school-row-name">{s.name}</span>
         {a?.near ? (
           <span className="school-row-ans num">
-            가장 가까운 동네 <b>{a.near.dong}</b>
+            {a.near.closer ? '거래 30건 이상 중 가장 가까운 곳' : '가장 가까운 동네'} <b>{a.near.dong}</b>
             <span className="school-row-nums">
               {a.near.walkOnly ? '걸어서 ' : ''}<b>{a.near.min}</b>분 · 월세 중간값 <b>{a.near.rent}</b>만 원
             </span>
