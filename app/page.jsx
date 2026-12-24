@@ -15,7 +15,7 @@ export default function Home() {
     const d = p && page.dongs.find((x) => x.id === p.id);
     answers[s.slug] = {
       count: page?.dongs.length ?? 0,
-      near: d ? { dong: d.dong, min: d.min, rent: d.rent.p50, walkOnly: d.legs.every((l) => l.m === 'walk') } : null,
+      near: d ? { closer: p.closer, dong: d.dong, min: d.min, rent: d.rent.p50, walkOnly: d.legs.every((l) => l.m === 'walk') } : null,
     };
   }
 

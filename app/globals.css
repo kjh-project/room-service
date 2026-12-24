@@ -66,6 +66,8 @@ a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visib
 .brand-mark i:nth-child(2) { flex: 2; }
 .brand-mark i:nth-child(3) { flex: 3; }
 .site-head nav { display: flex; gap: 1rem; }
+.brand, .site-head nav a { white-space: nowrap; }
+@media (max-width: 359px) { .site-head { gap: .5rem; } .site-head nav { gap: .6rem; } .site-head nav a { font-size: .85rem; } .brand { font-size: 1.05rem; } .brand-mark { width: 1.5rem; } }
 .site-head nav a { color: var(--muted); text-decoration: none; font-size: .95rem; }
 .site-head nav a:hover { color: var(--ink); }
 main { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem 4rem; }
@@ -246,7 +248,7 @@ main { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem 4rem; }
   grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
   gap: .6rem .9rem;
 }
-.filters label { display: flex; flex-direction: column; font-size: .8rem; color: var(--muted); gap: .2rem; }
+.filters label { min-width: 0; display: flex; flex-direction: column; font-size: .8rem; color: var(--muted); gap: .2rem; }
 .filters select {
   font: inherit;
   font-size: .95rem;
@@ -339,7 +341,7 @@ main { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem 4rem; }
   .dong, .sample-row { grid-template-columns: 3.6rem 1fr; gap: 0 .75rem; }
   .pick-dong { font-size: 1.4rem; }
   .dong-min b { font-size: 1.9rem; }
-  .filters { grid-template-columns: 1fr 1fr; }
+  .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 @media (max-width: 560px) { .amen { grid-template-columns: repeat(2, 1fr); } }
@@ -548,7 +550,7 @@ main { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem 4rem; }
 }
 
 /* 첫 화면 학교 목록: 학교마다 가장 가까운 동네 한 줄 답 */
-.school-rows { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(21rem, 1fr)); gap: .5rem; }
+.school-rows { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(21rem, 100%), 1fr)); gap: .5rem; }
 .school-row {
   display: grid; grid-template-columns: 1fr auto; grid-template-areas: "name go" "ans go"; align-items: center; gap: .15rem .75rem;
   padding: .75rem 1rem;

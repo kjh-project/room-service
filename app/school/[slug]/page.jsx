@@ -24,7 +24,7 @@ export async function generateMetadata({ params }) {
   const d = pick && page.dongs.find((x) => x.id === pick.id);
   const eun = (w) => { const c = w.charCodeAt(w.length - 1) - 0xac00; return c >= 0 && c <= 11171 && c % 28 ? '은' : '는'; };
   const near = d
-    ? ` 가장 가까운 ${d.dong}${eun(d.dong)} ${d.legs.every((l) => l.m === 'walk') ? '걸어서 ' : ''}약 ${d.min}분, 원룸 월세 중간값 ${d.rent.p50}만 원이에요.`
+    ? ` ${pick.closer ? '거래가 30건 이상인 동네 가운데 ' : ''}가장 가까운 ${d.dong}${eun(d.dong)} ${d.legs.every((l) => l.m === 'walk') ? '걸어서 ' : ''}약 ${d.min}분, 원룸 월세 중간값 ${d.rent.p50}만 원이에요.`
     : '';
   return {
     title: `${short} 자취방 동네 비교: 원룸 월세·통학 시간`,
